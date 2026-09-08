@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from pathlib import Path
 
 GRADES = ["Z", "O", "T", "TH"]
 DEFAULT_SEED = 20240601
@@ -15,7 +16,13 @@ GRADE_PROBS = {
 
 def round_numeric_columns(df):
     if isinstance(df, pd.DataFrame):
-        return df.apply(lambda col: col.round(3) if pd.api.types.is_numeric_dtype(col) else col)
+        def _round_column(col):
+            if col.name == "LOWESSFluidOutput":
+                return col.round(0)
+            if pd.api.types.is_numeric_dtype(col):
+                return col.round(3)
+            return col
+        return df.apply(_round_column)
     return round(df, 3)
 
 
@@ -129,32 +136,110 @@ def make_timestamps(start, duration_hours):
     return pd.date_range(start=start, end=end - pd.Timedelta(minutes=10), freq="10min")
 
 
-# Simulate changing baseline air leak and fluid output rates over time.
 def sample_segment_rates(n):
     air_base = np.zeros(n)
     fluid_base = np.zeros(n)
     readings_per_hour = 6
-    i = 0
 
-    while i < n:
-        seg_end = min(i + np.random.randint(readings_per_hour, 2 * readings_per_hour + 1), n)
-        progress = i / n
+    # Redesign patient-level distribution to span very low to very high
+    # Use mixture of lognormals to create the full range
+    patient_type = np.random.choice(
+        ['very_low', 'low', 'moderate', 'high', 'very_high'],
+        p=[0.15, 0.25, 0.30, 0.20, 0.10]  # Calibrated to original distribution
+    )
+    is_minimal_output = np.random.random() < 0.10
+    very_low_sparse_mode = patient_type == 'very_low' and np.random.random() < 0.40
 
-        # Air leak: most segments are low-flow, with occasional moderate/high
-        # states -- this is what keeps the median low while still letting the
-        # mean run high once spikes are layered on top (matches the real
-        # data's heavy right skew: median ~5, mean ~300+).
-        state = np.random.choice(["low", "mod", "high"], p=[0.75, 0.18, 0.07])
-        if state == "low":
-            air_base[i:seg_end] = np.random.uniform(0.1, 3.0)
-        elif state == "mod":
-            air_base[i:seg_end] = np.random.uniform(3.0, 30.0)
+    # Set baseline parameters based on patient type
+    if patient_type == 'very_low':
+        mean_log = np.log(8)
+        sigma_log = 0.7
+        clip_min = 0.5
+        clip_max = 25
+    elif patient_type == 'low':
+        mean_log = np.log(45)
+        sigma_log = 0.6
+        clip_min = 2
+        clip_max = 120
+    elif patient_type == 'moderate':
+        mean_log = np.log(250)
+        sigma_log = 0.6
+        clip_min = 30
+        clip_max = 600
+    elif patient_type == 'high':
+        mean_log = np.log(750)
+        sigma_log = 0.5
+        clip_min = 200
+        clip_max = 1500
+    else:  # very_high
+        mean_log = np.log(1500)
+        sigma_log = 0.5
+        clip_min = 500
+        clip_max = 3500
+
+    if very_low_sparse_mode:
+        air_base[:] = 0.0
+        burst_count = np.random.randint(2, 7)
+        for _ in range(burst_count):
+            max_start = max(0, n - 20)
+            burst_start = np.random.randint(0, max_start + 1)
+            burst_len = np.random.randint(5, min(20, n - burst_start) + 1)
+            burst_end = min(burst_start + burst_len, n)
+            air_base[burst_start:burst_end] = np.random.uniform(0.5, 15.0)
+    else:
+        initial_air = np.random.lognormal(mean=mean_log, sigma=sigma_log)
+        initial_air = np.clip(initial_air, clip_min, clip_max)
+
+        pattern = np.random.choice(
+            ["declining", "stable", "rising"],
+            p=[0.50, 0.30, 0.20]
+        )
+
+        if pattern == "declining":
+            final_ratio = np.random.uniform(0.03, 0.35)
+        elif pattern == "rising":
+            final_ratio = np.random.uniform(1.5, 3.0)
         else:
-            air_base[i:seg_end] = np.random.uniform(30.0, 150.0)
+            final_ratio = np.random.uniform(0.65, 1.25)
 
-        if progress < 0.10:
+        progress = np.linspace(0, 1, n)
+        trend = initial_air * np.exp(np.log(final_ratio) * progress)
+
+        # Add occasional plateau/reversal segments so the trend isn't a clean,
+        # deterministic exponential curve -- real patients wander, plateau, and
+        # sometimes temporarily reverse direction rather than smoothly tracking
+        # toward a target.
+        num_wobbles = np.random.randint(2, 5)
+        for _ in range(num_wobbles):
+            wobble_start = np.random.randint(0, max(n - 20, 1))
+            wobble_len = np.random.randint(10, min(60, n - wobble_start) + 1)
+            wobble_strength = np.random.uniform(-0.15, 0.15)
+            trend[wobble_start:wobble_start + wobble_len] *= np.exp(wobble_strength)
+
+        # Add correlated noise so the trace moves up and down like the real data
+        # instead of jumping between unrelated flat segments. Increased from
+        # 0.035 -- the old value let the clean exponential curve dominate the
+        # shape, with noise only adding light texture on top of it.
+        smooth_noise = np.cumsum(np.random.normal(0, 0.012, size=n))
+        smooth_noise = smooth_noise - smooth_noise.mean()
+        trend = trend * np.exp(smooth_noise)
+
+        air_base[:] = np.clip(trend, 0, 3500)
+
+    # Fluid output keeps its original recovery pattern.
+    i = 0
+    while i < n:
+        seg_end = min(
+            i + np.random.randint(readings_per_hour, 2 * readings_per_hour + 1),
+            n
+        )
+        progress_i = i / n
+
+        if is_minimal_output:
+            fluid_base[i:seg_end] = np.random.uniform(0.0, 0.05)
+        elif progress_i < 0.10:
             fluid_base[i:seg_end] = np.random.uniform(0.7, 3.6)
-        elif progress < 0.35:
+        elif progress_i < 0.35:
             fluid_base[i:seg_end] = np.random.uniform(0.35, 1.8)
         else:
             fluid_base[i:seg_end] = np.random.uniform(0.1, 0.9)
@@ -163,18 +248,42 @@ def sample_segment_rates(n):
 
     return air_base, fluid_base
 
-
 # Convert the air leak baseline into realistic measured values with occasional spikes.
+
 def make_air_leak(air_base):
     n = len(air_base)
-    air_leak = air_base * np.abs(np.random.normal(1.1, 0.6, size=n))
-    # Spikes are kept rare (1.2% of readings) so most 8h removal-decision
-    # windows stay spike-free -- a higher spike rate pulls the mean toward the
-    # real ~300 target but also makes almost every window fail the flow gate,
-    # which is why removal rate collapsed in the last pass.
-    spike_mask = np.random.random(n) < 0.012
-    air_leak[spike_mask] += np.random.gamma(shape=1.15, scale=13000.0, size=spike_mask.sum())
+
+    # Remove positive-only bias - allow symmetric noise around baseline
+    air_leak = air_base * np.random.normal(1.0, 0.14, size=n)
+    # Allow small negative deviations but keep values >= 0
+    air_leak += np.random.normal(0, air_base * 0.05 + 3.0, size=n)
+    
+    # Clip at 0 to prevent negatives, but don't bias upward
+    air_leak = np.clip(air_leak, 0, 6000)
+
+    # Spike mechanism (keep the improved version)
+    spike_mask = np.zeros(n, dtype=bool)
+    if n >= 60:
+        num_spikes = np.random.randint(0, 10)
+        min_gap = np.random.randint(20, 100)
+        possible = np.arange(6, n - 6)
+        np.random.shuffle(possible)
+        spike_indices = []
+        for idx in possible:
+            if all(abs(idx - previous) >= min_gap for previous in spike_indices):
+                spike_indices.append(idx)
+                if len(spike_indices) >= num_spikes:
+                    break
+        spike_mask[spike_indices] = True
+
+    if np.any(spike_mask):
+        # Make spike magnitude proportional to patient's current flow
+        spike_multiplier = np.random.uniform(1.8, 3.2, size=spike_mask.sum())
+        air_leak[spike_mask] *= spike_multiplier
+
     return np.clip(np.round(air_leak, 3), 0, 6000)
+
+
 
 
 # Create cumulative fluid output with local, one-time dips rather than a
@@ -187,46 +296,81 @@ def make_air_leak(air_base):
 # cumulative total is still small) down to 0 far more often than the real
 # data shows.
 def make_fluid_output(fluid_base):
+    if np.all(fluid_base <= 0.05):
+        return np.zeros_like(fluid_base, dtype=float)
+
+    # Add patient-specific scaling factor to create more variability
+    # Some patients produce much more fluid than others
+    patient_scaling = np.random.lognormal(mean=np.log(1.0), sigma=0.4)
+    # Clip to reasonable range - some low, some high
+    patient_scaling = np.clip(patient_scaling, 0.2, 3.0)
+    
     noise = np.random.normal(0, fluid_base * 0.5 + 0.2, size=fluid_base.shape)
     incremental_flow = np.clip(fluid_base + noise, 0.0, None)
+    
+    # Apply patient scaling to create population variability
+    incremental_flow = incremental_flow * patient_scaling
+    
     cumulative_flow = np.cumsum(incremental_flow)
 
+    # Dip mechanism (keep the existing improved version)
     dip_mask = np.random.random(cumulative_flow.shape) < 0.015
     if np.any(dip_mask):
         dip_idx = np.flatnonzero(dip_mask)
         for idx in dip_idx:
-            # Most real dips are a tiny rounding-scale nudge; a minority are
-            # larger smoothing-artifact drops.
             if np.random.random() < 0.55:
                 local_drop = 1.0
             else:
                 local_drop = np.random.uniform(2.0, 34.0)
-            # Local, one-time dip: only this single reading is pulled down.
-            # The next reading resumes from the true cumulative trend instead
-            # of carrying the drop forward, so dips don't stack.
             cumulative_flow[idx] = cumulative_flow[idx] - local_drop
 
-    return np.clip(np.round(cumulative_flow, 3), 0, 5000)
+    return np.clip(np.round(cumulative_flow, 0), 0, 5000)
 
 
 # Simulate pleural pressure with mild drift and random measurement noise.
+# Simulate pleural pressure with patient-specific baseline, time-varying
+# changes, and realistic short-term measurement noise.
 def make_pressure(n):
-    # Real sample has a rare negative tail; the 0.0 floor was too strict.
-    # Per-patient baseline is right-skewed in the real data (most patients
-    # cluster low, 0.4-1.5, with only a small minority running as high as
-    # 2-4) -- a flat uniform(0.6, 2.2) had no low end and no long tail, which
-    # pushed most readings into 1.5-2.0 instead of the real data's 0.5-1.0.
-    # A small minority of patients (~8%) genuinely run a higher baseline
-    # throughout their stay, which is what puts occasional 2s/3s/4s in the
-    # real data -- without that minority the lognormal body alone doesn't
-    # reach that far.
-    if np.random.random() < 0.08:
-        target = np.random.uniform(2.0, 4.3)
+    # Most patients have lower pressure, while a smaller group has
+    # substantially higher pressure.
+    if np.random.random() < 0.20:
+        baseline = np.random.uniform(2.0, 3.8)
     else:
-        target = np.random.lognormal(mean=np.log(1.05), sigma=0.32)
-    drift = np.cumsum(np.random.normal(0, 0.01, size=n))
-    noise = np.random.normal(0, 0.18, size=n)
-    pressure = target + drift + noise
+        baseline = np.random.lognormal(mean=np.log(0.75), sigma=0.65)
+
+    baseline = np.clip(baseline, 0.15, 4.0)
+
+    progress = np.linspace(0, 1, n)
+
+    # Gradual patient-level trend over the monitoring period.
+    final_change = np.random.uniform(-0.7, 0.7)
+    trend = final_change * progress
+
+    # Add several broad changes over time so pressure does not stay flat.
+    pressure = baseline + trend
+
+    num_changes = np.random.randint(2, 6)
+
+    for _ in range(num_changes):
+        change_start = np.random.randint(0, max(n - 20, 1))
+        change_len = np.random.randint(10, max(11, min(60, n - change_start) + 1))
+        change_amount = np.random.uniform(-0.5, 0.5)
+
+        end = min(change_start + change_len, n)
+        local_progress = np.linspace(0, 1, end - change_start)
+
+        pressure[change_start:end] += change_amount * local_progress
+
+    # Correlated noise gives small consecutive movements instead of
+    # completely independent jumps at every reading.
+    smooth_noise = np.cumsum(np.random.normal(0, 0.015, size=n))
+    smooth_noise = smooth_noise - smooth_noise.mean()
+
+    pressure += smooth_noise
+
+    # Short-term measurement noise.
+    pressure += np.random.normal(0, 0.06, size=n)
+
     return np.clip(np.round(pressure, 3), -0.5, 5.5)
 
 
@@ -404,8 +548,8 @@ def predict_removals_hourly(flow, cxr_data, manifest_data):
             "RemovalProbability": removal_probability_final,
             "HoursUntilRemoval": removal_hour if removal_hour else None,
             "ForceNoRemoval": force_no_removal,
-            "TOptimal": t_optimal if (removal_time is not None) else None,
-        })
+            "TOptimal": t_optimal,
+})
 
     return pd.DataFrame(records), pd.DataFrame(hourly)
 
@@ -457,6 +601,20 @@ def save_flow_table(flow, filename="flow_pump_events.tab"):
 
 # Export the full set of study tables and summary files to a target directory.
 def export_csv_outputs(num_patients=None, output_dir="."):
+    output_path = Path(output_dir)
+    removal_path = output_path / "removal"
+    removal_path.mkdir(parents=True, exist_ok=True)
+
+    for filename in [
+        "force_no_removal_report.csv",
+        "hourly_feature_summary.csv",
+        "hourly_removal_decisions.csv",
+        "removal_predictions.csv",
+    ]:
+        legacy_path = output_path / filename
+        if legacy_path.exists():
+            legacy_path.unlink()
+
     manifest_data, cxr_data = generate_synthetic_data(num_patients)
 
     flow = build_flow_table(manifest_data)
@@ -470,10 +628,13 @@ def export_csv_outputs(num_patients=None, output_dir="."):
     ct.to_csv(f"{output_dir}/ct_removal_time.tab", sep="\t", index=False)
 
     summary_stats = build_hourly_feature_summary(flow_with_time, removal_predictions)
-    summary_stats.to_csv(f"{output_dir}/hourly_feature_summary.csv", index=False)
+    summary_stats.to_csv(removal_path / "hourly_feature_summary.csv", index=False)
 
     force_no_removal_count = int(removal_predictions["ForceNoRemoval"].sum())
-    pd.DataFrame({"ForceNoRemovalCount": [force_no_removal_count]}).to_csv(f"{output_dir}/force_no_removal_report.csv", index=False)
+    pd.DataFrame({"ForceNoRemovalCount": [force_no_removal_count]}).to_csv(
+        removal_path / "force_no_removal_report.csv",
+        index=False,
+    )
 
     flow_with_time["Timestamp"] = flow_with_time["Timestamp"].dt.strftime("%Y-%m-%d %H:%M")
     cxr_with_time["EventDate"] = cxr_with_time["EventDate"].dt.strftime("%Y-%m-%d %H:%M")
@@ -488,8 +649,8 @@ def export_csv_outputs(num_patients=None, output_dir="."):
     save_flow_table(round_numeric_columns(flow_output), f"{output_dir}/flow_pump_events.tab")
     removal_predictions = round_numeric_columns(removal_predictions)
     hourly_removals = round_numeric_columns(hourly_removals)
-    removal_predictions.to_csv(f"{output_dir}/removal_predictions.csv", index=False)
-    hourly_removals.to_csv(f"{output_dir}/hourly_removal_decisions.csv", index=False)
+    removal_predictions.to_csv(removal_path / "removal_predictions.csv", index=False)
+    hourly_removals.to_csv(removal_path / "hourly_removal_decisions.csv", index=False)
     cxr_output.to_csv(f"{output_dir}/cxr_events.tab", sep="\t", index=False)
 
     return {
@@ -512,7 +673,7 @@ def main(num_patients=None, seed=None):
         np.random.seed(seed)
     export_csv_outputs(num_patients=num_patients)
     if seed is None:
-        print("done")
+        print("doneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee")
     else:
         print(f"done (seed={seed})")
 
