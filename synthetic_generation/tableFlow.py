@@ -603,8 +603,8 @@ def save_flow_table(flow, filename="flow_pump_events.tab"):
 
 
 # Export the full set of study tables and summary files to a target directory.
-def export_csv_outputs(num_patients=None, output_dir="."):
-    output_path = Path(output_dir)
+def export_csv_outputs(num_patients=None, output_dir=None):
+    output_path = Path(output_dir) if output_dir else Path(__file__).resolve().parent
     removal_path = output_path / "removal"
     removal_path.mkdir(parents=True, exist_ok=True)
 
@@ -628,7 +628,7 @@ def export_csv_outputs(num_patients=None, output_dir="."):
 
     ct = removal_predictions[["StudyID", "TOptimal"]].copy()
     ct = round_numeric_columns(ct)
-    ct.to_csv(f"{output_dir}/ct_removal_time.tab", sep="\t", index=False)
+    ct.to_csv(output_path / "ct_removal_time.tab", sep="\t", index=False)
 
     summary_stats = build_hourly_feature_summary(flow_with_time, removal_predictions)
     summary_stats.to_csv(removal_path / "hourly_feature_summary.csv", index=False)
@@ -649,12 +649,12 @@ def export_csv_outputs(num_patients=None, output_dir="."):
     flow_output = flow_with_time.drop(columns=["HoursSinceSurgery"])
     cxr_output = cxr_with_time.drop(columns=["HoursSinceSurgery"])
 
-    save_flow_table(round_numeric_columns(flow_output), f"{output_dir}/flow_pump_events.tab")
+    save_flow_table(round_numeric_columns(flow_output), output_path / "flow_pump_events.tab")
     removal_predictions = round_numeric_columns(removal_predictions)
     hourly_removals = round_numeric_columns(hourly_removals)
     removal_predictions.to_csv(removal_path / "removal_predictions.csv", index=False)
     hourly_removals.to_csv(removal_path / "hourly_removal_decisions.csv", index=False)
-    cxr_output.to_csv(f"{output_dir}/cxr_events.tab", sep="\t", index=False)
+    cxr_output.to_csv(output_path / "cxr_events.tab", sep="\t", index=False)
 
     return {
         "manifest": manifest_data,

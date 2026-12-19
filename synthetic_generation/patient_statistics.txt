@@ -8,55 +8,117 @@ Patient 1
 
 AirLeakFlow
 ------------
-Minimum:  1.22
-Median:   17.94
-Mean:     19.42
-Maximum:  102.49
+Minimum:  54.26
+Median:   163.17
+Mean:     168.43
+Maximum:  589.77
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   375.00
-Mean:     342.58
-Maximum:  539.00
+Minimum:  0.00
+Median:   209.50
+Mean:     194.80
+Maximum:  316.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.27
-Median:   2.83
-Mean:     2.85
-Maximum:  3.36
+Minimum:  0.51
+Median:   1.26
+Mean:     1.14
+Maximum:  1.61
 
 Other Information
 -----------------
-TOptimal:     81
-DurationHours: 104.8
-Flow records: 630
-CXR events:   1
+TOptimal:     52
+DurationHours: 75.8
+Flow records: 456
+CXR events:   2
 
 Patient 2
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  348.08
-Median:   872.15
-Mean:     952.95
-Maximum:  3507.89
+Minimum:  0.00
+Median:   12.77
+Mean:     17.23
+Maximum:  115.40
 
 LOWESSFluidOutput
 ------------------
 Minimum:  2.00
-Median:   169.00
-Mean:     159.33
-Maximum:  249.00
+Median:   225.00
+Mean:     212.05
+Maximum:  345.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.43
-Median:   0.08
-Mean:     0.18
-Maximum:  0.85
+Minimum:  2.00
+Median:   2.65
+Mean:     2.69
+Maximum:  3.48
+
+Other Information
+-----------------
+TOptimal:     72
+DurationHours: 95.8
+Flow records: 576
+CXR events:   3
+
+Patient 3
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.34
+Median:   14.29
+Mean:     15.21
+Maximum:  67.87
+
+LOWESSFluidOutput
+------------------
+Minimum:  2.00
+Median:   219.50
+Mean:     197.41
+Maximum:  316.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.27
+Median:   0.48
+Mean:     0.39
+Maximum:  0.92
+
+Other Information
+-----------------
+TOptimal:     34
+DurationHours: 67.8
+Flow records: 408
+CXR events:   1
+
+Patient 4
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  87.89
+Median:   182.69
+Mean:     188.45
+Maximum:  561.80
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   180.00
+Mean:     162.45
+Maximum:  250.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.50
+Median:   0.14
+Mean:     0.14
+Maximum:  0.75
 
 Other Information
 -----------------
@@ -65,159 +127,97 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
-Patient 3
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  15.59
-Median:   71.26
-Mean:     71.18
-Maximum:  280.14
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   770.00
-Mean:     712.62
-Maximum:  1127.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  -0.50
-Median:   0.31
-Mean:     0.21
-Maximum:  0.86
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 380.8
-Flow records: 2286
-CXR events:   4
-
-Patient 4
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  835.45
-Median:   2194.49
-Mean:     2219.34
-Maximum:  6000.00
-
-LOWESSFluidOutput
-------------------
-Minimum:  7.00
-Median:   2194.00
-Mean:     2022.10
-Maximum:  3155.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.83
-Median:   1.74
-Mean:     1.69
-Maximum:  2.47
-
-Other Information
------------------
-TOptimal:     370
-DurationHours: 393.8
-Flow records: 2364
-CXR events:   3
-
 Patient 5
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  517.72
-Median:   1035.38
-Mean:     1065.49
-Maximum:  3554.77
+Minimum:  72.85
+Median:   189.30
+Mean:     195.80
+Maximum:  802.38
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   300.50
-Mean:     274.76
-Maximum:  437.00
+Minimum:  3.00
+Median:   1422.50
+Mean:     1322.06
+Maximum:  2095.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.15
-Median:   0.53
-Mean:     0.55
-Maximum:  1.05
+Minimum:  0.21
+Median:   0.87
+Mean:     0.90
+Maximum:  1.47
 
 Other Information
 -----------------
-TOptimal:     35
-DurationHours: 142.8
-Flow records: 858
-CXR events:   2
+TOptimal:     24
+DurationHours: 329.8
+Flow records: 1980
+CXR events:   4
 
 Patient 6
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  33.95
-Median:   70.84
-Mean:     72.29
-Maximum:  252.37
+Minimum:  152.10
+Median:   271.96
+Mean:     274.02
+Maximum:  799.85
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   237.00
-Mean:     218.94
-Maximum:  340.00
+Minimum:  1.00
+Median:   157.00
+Mean:     146.05
+Maximum:  241.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.01
-Median:   0.56
-Mean:     0.53
-Maximum:  1.01
+Minimum:  2.77
+Median:   3.34
+Mean:     3.33
+Maximum:  3.96
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   2
+DurationHours: 85.8
+Flow records: 516
+CXR events:   1
 
 Patient 7
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  28.39
-Median:   64.51
-Mean:     67.20
-Maximum:  245.73
+Minimum:  800.85
+Median:   1896.97
+Mean:     2024.61
+Maximum:  5366.16
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   147.50
-Mean:     134.59
-Maximum:  219.00
+Minimum:  0.00
+Median:   475.00
+Mean:     445.09
+Maximum:  690.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.54
-Median:   1.26
-Mean:     1.22
-Maximum:  2.08
+Minimum:  1.32
+Median:   1.57
+Mean:     1.57
+Maximum:  1.83
 
 Other Information
 -----------------
-TOptimal:     32
-DurationHours: 55.8
-Flow records: 336
+TOptimal:     50
+DurationHours: 79.8
+Flow records: 480
 CXR events:   1
 
 Patient 8
@@ -225,24 +225,55 @@ Patient 8
 
 AirLeakFlow
 ------------
-Minimum:  440.68
-Median:   1038.23
-Mean:     1123.04
-Maximum:  4284.06
+Minimum:  296.06
+Median:   901.03
+Mean:     996.38
+Maximum:  3630.26
 
 LOWESSFluidOutput
 ------------------
 Minimum:  2.00
-Median:   128.00
-Mean:     116.99
-Maximum:  181.00
+Median:   602.50
+Mean:     558.18
+Maximum:  869.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.62
-Median:   3.05
-Mean:     3.02
-Maximum:  3.31
+Minimum:  -0.30
+Median:   0.12
+Mean:     0.17
+Maximum:  1.02
+
+Other Information
+-----------------
+TOptimal:     165
+DurationHours: 188.8
+Flow records: 1134
+CXR events:   3
+
+Patient 9
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  64.09
+Median:   409.60
+Mean:     620.49
+Maximum:  4420.90
+
+LOWESSFluidOutput
+------------------
+Minimum:  4.00
+Median:   229.50
+Mean:     218.91
+Maximum:  351.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.41
+Median:   0.83
+Mean:     0.80
+Maximum:  1.13
 
 Other Information
 -----------------
@@ -251,66 +282,35 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
-Patient 9
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  0.00
-Median:   2.09
-Mean:     2.86
-Maximum:  22.96
-
-LOWESSFluidOutput
-------------------
-Minimum:  3.00
-Median:   319.50
-Mean:     299.42
-Maximum:  477.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  -0.26
-Median:   0.19
-Mean:     0.16
-Maximum:  0.47
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 64.8
-Flow records: 390
-CXR events:   3
-
 Patient 10
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  33.06
-Median:   212.17
-Mean:     330.61
-Maximum:  1600.73
+Minimum:  24.38
+Median:   99.11
+Mean:     139.16
+Maximum:  924.11
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   265.00
-Mean:     243.77
-Maximum:  391.00
+Minimum:  0.00
+Median:   152.00
+Mean:     142.16
+Maximum:  230.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.88
-Median:   2.49
-Mean:     2.47
-Maximum:  2.79
+Minimum:  2.76
+Median:   3.20
+Mean:     3.24
+Maximum:  3.81
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
+TOptimal:     28
+DurationHours: 71.8
+Flow records: 432
 CXR events:   2
 
 Patient 11
@@ -318,86 +318,86 @@ Patient 11
 
 AirLeakFlow
 ------------
-Minimum:  283.67
-Median:   870.05
-Mean:     907.04
-Maximum:  2930.24
+Minimum:  9.57
+Median:   40.11
+Mean:     45.58
+Maximum:  232.35
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   467.50
-Mean:     435.03
-Maximum:  705.00
+Minimum:  4.00
+Median:   321.00
+Mean:     290.38
+Maximum:  430.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.48
-Median:   0.21
-Mean:     0.22
-Maximum:  0.88
+Minimum:  1.13
+Median:   1.37
+Mean:     1.40
+Maximum:  1.95
 
 Other Information
 -----------------
-TOptimal:     152
-DurationHours: 175.8
-Flow records: 1056
-CXR events:   2
+TOptimal:     23
+DurationHours: 46.8
+Flow records: 282
+CXR events:   1
 
 Patient 12
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  28.04
-Median:   152.87
-Mean:     193.86
-Maximum:  1174.31
+Minimum:  441.40
+Median:   795.97
+Mean:     806.16
+Maximum:  1586.41
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   710.00
-Mean:     670.82
-Maximum:  1082.00
+Minimum:  1.00
+Median:   186.50
+Mean:     170.14
+Maximum:  279.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.64
-Median:   1.16
-Mean:     1.13
-Maximum:  1.52
+Minimum:  0.75
+Median:   1.30
+Mean:     1.31
+Maximum:  1.70
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 143.8
-Flow records: 864
-CXR events:   1
+TOptimal:     34
+DurationHours: 57.8
+Flow records: 348
+CXR events:   2
 
 Patient 13
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  9.51
-Median:   55.92
-Mean:     92.78
-Maximum:  362.12
+Minimum:  108.54
+Median:   188.66
+Mean:     197.05
+Maximum:  736.83
 
 LOWESSFluidOutput
 ------------------
-Minimum:  4.00
-Median:   147.00
-Mean:     139.25
-Maximum:  211.00
+Minimum:  1.00
+Median:   189.00
+Mean:     177.19
+Maximum:  298.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.86
-Median:   1.38
-Mean:     1.37
-Maximum:  1.65
+Minimum:  -0.14
+Median:   0.51
+Mean:     0.53
+Maximum:  1.19
 
 Other Information
 -----------------
@@ -411,154 +411,154 @@ Patient 14
 
 AirLeakFlow
 ------------
-Minimum:  1615.94
-Median:   3042.33
-Mean:     3059.31
-Maximum:  6000.00
+Minimum:  378.69
+Median:   695.29
+Mean:     704.49
+Maximum:  2080.73
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   174.50
-Mean:     156.61
-Maximum:  241.00
+Minimum:  5.00
+Median:   285.00
+Mean:     260.82
+Maximum:  397.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.24
-Median:   0.50
-Mean:     0.50
-Maximum:  0.83
+Minimum:  0.89
+Median:   1.47
+Mean:     1.45
+Maximum:  2.04
 
 Other Information
 -----------------
 TOptimal:     24
 DurationHours: 47.8
 Flow records: 288
-CXR events:   2
+CXR events:   1
 
 Patient 15
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   0.06
-Mean:     1.55
-Maximum:  19.95
+Minimum:  2.53
+Median:   22.32
+Mean:     23.36
+Maximum:  77.92
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   508.50
-Mean:     463.93
-Maximum:  725.00
+Minimum:  1.00
+Median:   142.50
+Mean:     129.19
+Maximum:  185.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.16
-Median:   0.26
-Mean:     0.31
-Maximum:  1.20
+Minimum:  -0.13
+Median:   0.54
+Mean:     0.53
+Maximum:  1.07
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 270.8
-Flow records: 1626
-CXR events:   3
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 16
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  743.48
-Median:   1231.60
-Mean:     1252.83
-Maximum:  4318.72
+Minimum:  39.46
+Median:   122.92
+Mean:     137.02
+Maximum:  363.96
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   208.00
-Mean:     193.81
-Maximum:  318.00
+Minimum:  5.00
+Median:   1469.00
+Mean:     1346.20
+Maximum:  2034.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.01
-Median:   0.33
-Mean:     0.36
-Maximum:  0.82
+Minimum:  0.15
+Median:   0.85
+Mean:     0.86
+Maximum:  1.48
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+TOptimal:     412
+DurationHours: 435.8
+Flow records: 2616
+CXR events:   5
 
 Patient 17
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  89.13
-Median:   233.57
-Mean:     287.48
-Maximum:  940.79
+Minimum:  320.56
+Median:   954.22
+Mean:     991.17
+Maximum:  4678.61
 
 LOWESSFluidOutput
 ------------------
-Minimum:  4.00
-Median:   167.00
-Mean:     159.53
-Maximum:  240.00
+Minimum:  0.00
+Median:   317.50
+Mean:     288.28
+Maximum:  443.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.03
-Median:   1.66
-Mean:     1.65
-Maximum:  2.34
+Minimum:  1.74
+Median:   2.16
+Mean:     2.15
+Maximum:  2.39
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+TOptimal:     55
+DurationHours: 78.8
+Flow records: 474
+CXR events:   2
 
 Patient 18
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  404.51
-Median:   1241.95
-Mean:     1276.07
-Maximum:  4314.98
+Minimum:  15.54
+Median:   93.67
+Mean:     191.07
+Maximum:  896.85
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   502.50
-Mean:     457.95
-Maximum:  730.00
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.07
-Median:   0.63
-Mean:     0.67
-Maximum:  1.33
+Minimum:  2.01
+Median:   2.46
+Mean:     2.48
+Maximum:  2.99
 
 Other Information
 -----------------
-TOptimal:     166
-DurationHours: 189.8
-Flow records: 1140
+TOptimal:     352
+DurationHours: 375.8
+Flow records: 2256
 CXR events:   3
 
 Patient 19
@@ -566,30 +566,30 @@ Patient 19
 
 AirLeakFlow
 ------------
-Minimum:  22.06
-Median:   85.55
-Mean:     87.76
-Maximum:  167.95
+Minimum:  76.53
+Median:   141.12
+Mean:     140.41
+Maximum:  210.90
 
 LOWESSFluidOutput
 ------------------
 Minimum:  4.00
-Median:   495.00
-Mean:     454.49
-Maximum:  733.00
+Median:   222.50
+Mean:     209.70
+Maximum:  326.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.44
-Median:   0.88
-Mean:     0.86
-Maximum:  1.46
+Minimum:  0.36
+Median:   0.65
+Mean:     0.68
+Maximum:  1.27
 
 Other Information
 -----------------
-TOptimal:     49
-DurationHours: 85.8
-Flow records: 516
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
 CXR events:   1
 
 Patient 20
@@ -597,24 +597,55 @@ Patient 20
 
 AirLeakFlow
 ------------
-Minimum:  106.92
-Median:   177.79
-Mean:     182.23
-Maximum:  621.78
+Minimum:  613.54
+Median:   1301.67
+Mean:     1369.47
+Maximum:  4034.13
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   0.00
-Mean:     0.00
-Maximum:  0.00
+Minimum:  5.00
+Median:   181.50
+Mean:     165.21
+Maximum:  239.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.08
-Median:   0.40
-Mean:     0.41
-Maximum:  0.80
+Minimum:  0.43
+Median:   0.71
+Mean:     0.77
+Maximum:  1.42
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   2
+
+Patient 21
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  6.44
+Median:   26.53
+Mean:     26.69
+Maximum:  75.11
+
+LOWESSFluidOutput
+------------------
+Minimum:  2.00
+Median:   138.50
+Mean:     131.18
+Maximum:  210.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.10
+Median:   0.51
+Mean:     0.52
+Maximum:  1.05
 
 Other Information
 -----------------
@@ -623,15 +654,15 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
-Patient 21
+Patient 22
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  32.20
-Median:   63.91
-Mean:     64.60
-Maximum:  217.26
+Minimum:  114.82
+Median:   291.63
+Mean:     294.34
+Maximum:  966.67
 
 LOWESSFluidOutput
 ------------------
@@ -642,78 +673,47 @@ Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.30
-Median:   0.30
-Mean:     0.28
-Maximum:  0.72
+Minimum:  3.47
+Median:   3.87
+Mean:     3.85
+Maximum:  4.27
 
 Other Information
 -----------------
-TOptimal:     55
-DurationHours: 78.8
-Flow records: 474
+TOptimal:     90
+DurationHours: 113.8
+Flow records: 684
 CXR events:   2
-
-Patient 22
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  348.54
-Median:   662.90
-Mean:     679.06
-Maximum:  2229.66
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   379.00
-Mean:     354.36
-Maximum:  576.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.66
-Median:   1.05
-Mean:     1.05
-Maximum:  1.36
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 52.8
-Flow records: 318
-CXR events:   1
 
 Patient 23
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  154.24
-Median:   280.77
-Mean:     284.35
-Maximum:  872.76
+Minimum:  230.88
+Median:   434.76
+Mean:     441.15
+Maximum:  1277.78
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   167.00
-Mean:     148.69
-Maximum:  231.00
+Minimum:  2.00
+Median:   179.00
+Mean:     163.42
+Maximum:  260.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.84
-Median:   1.31
-Mean:     1.32
-Maximum:  1.81
+Minimum:  0.05
+Median:   0.41
+Mean:     0.44
+Maximum:  1.11
 
 Other Information
 -----------------
-TOptimal:     23
-DurationHours: 46.8
-Flow records: 282
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
 CXR events:   1
 
 Patient 24
@@ -721,123 +721,123 @@ Patient 24
 
 AirLeakFlow
 ------------
-Minimum:  62.43
-Median:   227.53
-Mean:     263.92
-Maximum:  1363.28
+Minimum:  0.00
+Median:   11.18
+Mean:     13.90
+Maximum:  53.76
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   278.00
-Mean:     253.30
-Maximum:  381.00
+Minimum:  3.00
+Median:   574.00
+Mean:     541.34
+Maximum:  826.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.64
-Median:   0.87
-Mean:     0.87
-Maximum:  1.18
+Minimum:  -0.02
+Median:   0.81
+Mean:     0.82
+Maximum:  1.40
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+TOptimal:     89
+DurationHours: 112.8
+Flow records: 678
+CXR events:   2
 
 Patient 25
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  783.17
-Median:   2011.39
-Mean:     2093.69
-Maximum:  6000.00
+Minimum:  58.38
+Median:   232.11
+Mean:     252.80
+Maximum:  885.12
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   0.00
-Mean:     0.00
-Maximum:  0.00
+Median:   199.50
+Mean:     186.85
+Maximum:  301.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.28
-Median:   0.59
-Mean:     0.58
-Maximum:  0.86
+Minimum:  0.56
+Median:   1.10
+Mean:     1.08
+Maximum:  1.79
 
 Other Information
 -----------------
-TOptimal:     112
-DurationHours: 135.8
-Flow records: 816
-CXR events:   2
+TOptimal:     24
+DurationHours: 59.8
+Flow records: 360
+CXR events:   1
 
 Patient 26
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  14.94
-Median:   85.29
-Mean:     127.00
-Maximum:  580.37
+Minimum:  0.00
+Median:   27.29
+Mean:     38.08
+Maximum:  235.42
 
 LOWESSFluidOutput
 ------------------
-Minimum:  7.00
-Median:   247.50
-Mean:     232.16
-Maximum:  365.00
+Minimum:  4.00
+Median:   281.00
+Mean:     258.31
+Maximum:  399.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.19
-Median:   0.49
-Mean:     0.53
-Maximum:  1.11
+Minimum:  -0.44
+Median:   0.15
+Mean:     0.12
+Maximum:  0.53
 
 Other Information
 -----------------
-TOptimal:     21
-DurationHours: 44.8
-Flow records: 270
-CXR events:   2
+TOptimal:     24
+DurationHours: 103.8
+Flow records: 624
+CXR events:   1
 
 Patient 27
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  6.13
-Median:   70.44
-Mean:     87.43
-Maximum:  288.56
+Minimum:  592.56
+Median:   1886.38
+Mean:     1913.25
+Maximum:  3516.46
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   187.00
-Mean:     174.33
-Maximum:  277.00
+Minimum:  0.00
+Median:   319.00
+Mean:     294.17
+Maximum:  467.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.01
-Median:   0.73
-Mean:     0.67
-Maximum:  1.33
+Minimum:  1.33
+Median:   1.83
+Mean:     1.81
+Maximum:  2.23
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
+TOptimal:     122
+DurationHours: 145.8
+Flow records: 876
 CXR events:   1
 
 Patient 28
@@ -845,154 +845,154 @@ Patient 28
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   1.03
-Mean:     3.47
-Maximum:  25.05
+Minimum:  39.28
+Median:   114.70
+Mean:     127.91
+Maximum:  298.27
 
 LOWESSFluidOutput
 ------------------
 Minimum:  1.00
-Median:   130.00
-Mean:     120.41
-Maximum:  193.00
+Median:   140.00
+Mean:     129.16
+Maximum:  198.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.00
-Median:   0.67
-Mean:     0.65
-Maximum:  1.03
+Minimum:  1.04
+Median:   1.60
+Mean:     1.59
+Maximum:  2.02
 
 Other Information
 -----------------
 TOptimal:     24
 DurationHours: 47.8
 Flow records: 288
-CXR events:   2
+CXR events:   1
 
 Patient 29
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   13.51
-Mean:     15.72
-Maximum:  128.75
+Minimum:  19.22
+Median:   55.89
+Mean:     61.85
+Maximum:  257.84
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   745.00
-Mean:     681.10
-Maximum:  1042.00
+Minimum:  0.00
+Median:   148.00
+Mean:     134.28
+Maximum:  211.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.48
-Median:   1.08
-Mean:     1.18
-Maximum:  2.04
+Minimum:  0.11
+Median:   0.67
+Mean:     0.71
+Maximum:  1.27
 
 Other Information
 -----------------
-TOptimal:     234
-DurationHours: 257.8
-Flow records: 1548
-CXR events:   4
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 30
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   14.07
-Mean:     30.19
-Maximum:  148.19
+Minimum:  139.54
+Median:   279.49
+Mean:     287.98
+Maximum:  1149.81
 
 LOWESSFluidOutput
 ------------------
-Minimum:  5.00
-Median:   1267.00
-Mean:     1173.62
-Maximum:  1878.00
+Minimum:  1.00
+Median:   424.50
+Mean:     402.45
+Maximum:  639.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.47
-Median:   1.30
-Mean:     1.28
-Maximum:  2.06
+Minimum:  -0.50
+Median:   0.20
+Mean:     0.13
+Maximum:  0.83
 
 Other Information
 -----------------
-TOptimal:     278
-DurationHours: 301.8
-Flow records: 1812
-CXR events:   2
+TOptimal:     141
+DurationHours: 164.8
+Flow records: 990
+CXR events:   5
 
 Patient 31
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  190.31
-Median:   501.68
-Mean:     571.42
-Maximum:  1457.62
+Minimum:  11.94
+Median:   35.09
+Mean:     37.75
+Maximum:  117.40
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   1687.50
-Mean:     1542.09
-Maximum:  2365.00
+Minimum:  1.00
+Median:   207.00
+Mean:     183.20
+Maximum:  284.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.03
-Median:   0.82
-Mean:     0.83
-Maximum:  1.51
+Minimum:  1.37
+Median:   1.63
+Mean:     1.71
+Maximum:  2.28
 
 Other Information
 -----------------
-TOptimal:     254
-DurationHours: 277.8
-Flow records: 1668
-CXR events:   3
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 32
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  313.18
-Median:   980.60
-Mean:     1004.92
-Maximum:  4582.40
+Minimum:  0.00
+Median:   1.47
+Mean:     2.23
+Maximum:  14.74
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   138.00
-Mean:     132.00
-Maximum:  218.00
+Minimum:  2.00
+Median:   149.00
+Mean:     137.04
+Maximum:  235.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.90
-Median:   2.21
-Mean:     2.23
-Maximum:  2.62
+Minimum:  -0.50
+Median:   -0.16
+Mean:     -0.16
+Maximum:  0.29
 
 Other Information
 -----------------
-TOptimal:     55
-DurationHours: 78.8
-Flow records: 474
+TOptimal:     32
+DurationHours: 55.8
+Flow records: 336
 CXR events:   2
 
 Patient 33
@@ -1000,86 +1000,86 @@ Patient 33
 
 AirLeakFlow
 ------------
-Minimum:  1115.27
-Median:   2129.76
-Mean:     2188.90
-Maximum:  6000.00
+Minimum:  0.00
+Median:   2.65
+Mean:     3.55
+Maximum:  17.02
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   223.50
-Mean:     202.15
-Maximum:  322.00
+Minimum:  1.00
+Median:   70.00
+Mean:     65.68
+Maximum:  108.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.40
-Median:   0.75
-Mean:     0.75
-Maximum:  1.06
+Minimum:  -0.17
+Median:   0.36
+Mean:     0.35
+Maximum:  1.16
 
 Other Information
 -----------------
 TOptimal:     24
 DurationHours: 47.8
 Flow records: 288
-CXR events:   2
+CXR events:   1
 
 Patient 34
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  44.34
-Median:   245.85
-Mean:     331.55
-Maximum:  1066.38
+Minimum:  677.21
+Median:   1231.82
+Mean:     1232.68
+Maximum:  2055.66
 
 LOWESSFluidOutput
 ------------------
-Minimum:  8.00
-Median:   568.00
-Mean:     530.06
-Maximum:  840.00
+Minimum:  1.00
+Median:   160.00
+Mean:     152.34
+Maximum:  239.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.55
-Median:   1.01
-Mean:     1.01
-Maximum:  1.52
+Minimum:  0.21
+Median:   0.48
+Mean:     0.49
+Maximum:  0.93
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 94.8
-Flow records: 570
-CXR events:   2
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 35
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  564.44
-Median:   984.08
-Mean:     1054.48
-Maximum:  3169.89
+Minimum:  51.19
+Median:   149.07
+Mean:     210.97
+Maximum:  1391.74
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   116.50
-Mean:     106.93
-Maximum:  166.00
+Minimum:  0.00
+Median:   108.50
+Mean:     100.69
+Maximum:  160.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.40
-Median:   0.80
-Mean:     0.80
-Maximum:  1.26
+Minimum:  0.15
+Median:   0.59
+Mean:     0.58
+Maximum:  1.06
 
 Other Information
 -----------------
@@ -1093,55 +1093,24 @@ Patient 36
 
 AirLeakFlow
 ------------
-Minimum:  20.37
-Median:   71.48
-Mean:     71.40
-Maximum:  180.11
+Minimum:  44.64
+Median:   84.96
+Mean:     87.20
+Maximum:  371.62
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   578.00
-Mean:     538.86
-Maximum:  861.00
+Median:   148.50
+Mean:     135.62
+Maximum:  219.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.44
-Median:   0.14
-Mean:     0.17
-Maximum:  0.80
-
-Other Information
------------------
-TOptimal:     349
-DurationHours: 372.8
-Flow records: 2238
-CXR events:   5
-
-Patient 37
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  6.84
-Median:   23.46
-Mean:     25.26
-Maximum:  74.66
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   126.50
-Mean:     117.27
-Maximum:  179.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.09
-Median:   0.47
-Mean:     0.49
-Maximum:  0.87
+Minimum:  1.52
+Median:   2.01
+Mean:     2.06
+Maximum:  2.88
 
 Other Information
 -----------------
@@ -1150,60 +1119,91 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
+Patient 37
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  45.13
+Median:   98.83
+Mean:     101.25
+Maximum:  435.19
+
+LOWESSFluidOutput
+------------------
+Minimum:  1.00
+Median:   215.00
+Mean:     202.74
+Maximum:  338.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  2.54
+Median:   2.94
+Mean:     2.93
+Maximum:  3.38
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 50.8
+Flow records: 306
+CXR events:   1
+
 Patient 38
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  61.22
-Median:   168.83
-Mean:     171.66
-Maximum:  369.90
+Minimum:  105.30
+Median:   214.48
+Mean:     222.89
+Maximum:  611.15
 
 LOWESSFluidOutput
 ------------------
-Minimum:  4.00
-Median:   796.00
-Mean:     742.18
-Maximum:  1133.00
+Minimum:  0.00
+Median:   407.00
+Mean:     368.10
+Maximum:  569.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.82
-Median:   1.58
-Mean:     1.61
-Maximum:  2.28
+Minimum:  0.15
+Median:   0.71
+Mean:     0.75
+Maximum:  1.56
 
 Other Information
 -----------------
-TOptimal:     112
-DurationHours: 135.8
-Flow records: 816
-CXR events:   2
+TOptimal:     24
+DurationHours: 51.8
+Flow records: 312
+CXR events:   1
 
 Patient 39
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  641.33
-Median:   1587.63
-Mean:     1647.46
-Maximum:  4928.01
+Minimum:  0.00
+Median:   2.61
+Mean:     3.08
+Maximum:  14.33
 
 LOWESSFluidOutput
 ------------------
-Minimum:  5.00
-Median:   311.50
-Mean:     288.77
-Maximum:  444.00
+Minimum:  6.00
+Median:   187.00
+Mean:     170.06
+Maximum:  265.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.31
-Median:   0.82
-Mean:     0.83
-Maximum:  1.39
+Minimum:  0.05
+Median:   0.32
+Mean:     0.30
+Maximum:  0.54
 
 Other Information
 -----------------
@@ -1217,23 +1217,85 @@ Patient 40
 
 AirLeakFlow
 ------------
+Minimum:  445.40
+Median:   944.96
+Mean:     963.21
+Maximum:  3323.78
+
+LOWESSFluidOutput
+------------------
+Minimum:  1.00
+Median:   295.00
+Mean:     265.52
+Maximum:  417.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.70
+Median:   1.29
+Mean:     1.28
+Maximum:  1.88
+
+Other Information
+-----------------
+TOptimal:     40
+DurationHours: 63.8
+Flow records: 384
+CXR events:   1
+
+Patient 41
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  18.51
+Median:   65.55
+Mean:     91.22
+Maximum:  665.54
+
+LOWESSFluidOutput
+------------------
+Minimum:  3.00
+Median:   346.00
+Mean:     306.50
+Maximum:  500.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.69
+Median:   1.05
+Mean:     1.05
+Maximum:  1.51
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   2
+
+Patient 42
+============================================================
+
+AirLeakFlow
+------------
 Minimum:  0.00
-Median:   6.74
-Mean:     7.43
-Maximum:  57.84
+Median:   0.40
+Mean:     2.18
+Maximum:  41.25
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   39.00
-Mean:     38.25
-Maximum:  61.00
+Median:   181.00
+Mean:     161.68
+Maximum:  271.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.22
-Median:   0.55
-Mean:     0.62
+Minimum:  0.28
+Median:   0.70
+Mean:     0.69
 Maximum:  1.11
 
 Other Information
@@ -1243,97 +1305,35 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
-Patient 41
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  149.67
-Median:   291.42
-Mean:     295.25
-Maximum:  908.43
-
-LOWESSFluidOutput
-------------------
-Minimum:  0.00
-Median:   187.50
-Mean:     170.23
-Maximum:  273.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  -0.50
-Median:   0.03
-Mean:     0.05
-Maximum:  0.63
-
-Other Information
------------------
-TOptimal:     25
-DurationHours: 59.8
-Flow records: 360
-CXR events:   1
-
-Patient 42
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  293.34
-Median:   724.52
-Mean:     730.29
-Maximum:  2498.54
-
-LOWESSFluidOutput
-------------------
-Minimum:  2.00
-Median:   342.00
-Mean:     318.77
-Maximum:  463.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.13
-Median:   0.46
-Mean:     0.55
-Maximum:  1.24
-
-Other Information
------------------
-TOptimal:     73
-DurationHours: 96.8
-Flow records: 582
-CXR events:   3
-
 Patient 43
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  0.29
-Median:   19.53
-Mean:     20.67
-Maximum:  54.34
+Minimum:  3.68
+Median:   16.77
+Mean:     17.14
+Maximum:  73.59
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   273.50
-Mean:     248.55
-Maximum:  387.00
+Minimum:  4.00
+Median:   138.50
+Mean:     131.66
+Maximum:  203.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.74
-Median:   2.42
-Mean:     2.41
-Maximum:  2.80
+Minimum:  0.59
+Median:   1.10
+Mean:     1.09
+Maximum:  1.58
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
+DurationHours: 62.8
+Flow records: 378
 CXR events:   1
 
 Patient 44
@@ -1341,134 +1341,72 @@ Patient 44
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   1.81
-Mean:     2.35
-Maximum:  12.55
+Minimum:  32.09
+Median:   160.67
+Mean:     187.51
+Maximum:  545.55
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   319.50
-Mean:     289.00
-Maximum:  463.00
+Minimum:  3.00
+Median:   137.00
+Mean:     124.72
+Maximum:  203.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.39
-Median:   2.95
-Mean:     2.90
-Maximum:  3.47
+Minimum:  -0.00
+Median:   0.35
+Mean:     0.33
+Maximum:  0.56
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 86.8
-Flow records: 522
-CXR events:   1
+DurationHours: 47.8
+Flow records: 288
+CXR events:   2
 
 Patient 45
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   1.99
-Mean:     2.64
-Maximum:  13.71
+Minimum:  16.32
+Median:   42.87
+Mean:     43.69
+Maximum:  123.99
 
 LOWESSFluidOutput
 ------------------
-Minimum:  4.00
-Median:   1679.00
-Mean:     1558.24
-Maximum:  2417.00
+Minimum:  1.00
+Median:   190.50
+Mean:     177.48
+Maximum:  278.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.19
-Median:   2.65
-Mean:     2.83
-Maximum:  3.77
+Minimum:  -0.11
+Median:   0.61
+Mean:     0.60
+Maximum:  1.21
 
 Other Information
 -----------------
-TOptimal:     179
-DurationHours: 318.8
-Flow records: 1914
-CXR events:   4
+TOptimal:     61
+DurationHours: 84.8
+Flow records: 510
+CXR events:   1
 
 Patient 46
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  6.25
-Median:   35.77
-Mean:     38.68
-Maximum:  186.01
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   187.00
-Mean:     176.93
-Maximum:  282.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  2.99
-Median:   3.46
-Mean:     3.50
-Maximum:  4.05
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 149.8
-Flow records: 900
-CXR events:   2
-
-Patient 47
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  277.42
-Median:   487.21
-Mean:     494.12
-Maximum:  1677.24
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   475.00
-Mean:     438.51
-Maximum:  701.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.66
-Median:   1.22
-Mean:     1.19
-Maximum:  1.65
-
-Other Information
------------------
-TOptimal:     60
-DurationHours: 114.8
-Flow records: 690
-CXR events:   1
-
-Patient 48
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  15.12
-Median:   43.69
-Mean:     46.23
-Maximum:  176.42
+Minimum:  399.11
+Median:   983.85
+Mean:     1050.54
+Maximum:  3968.15
 
 LOWESSFluidOutput
 ------------------
@@ -1479,16 +1417,78 @@ Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.23
-Median:   0.42
-Mean:     0.44
-Maximum:  0.81
+Minimum:  0.78
+Median:   1.44
+Mean:     1.40
+Maximum:  1.86
+
+Other Information
+-----------------
+TOptimal:     117
+DurationHours: 140.8
+Flow records: 846
+CXR events:   2
+
+Patient 47
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  354.08
+Median:   1520.11
+Mean:     1925.73
+Maximum:  5160.01
+
+LOWESSFluidOutput
+------------------
+Minimum:  2.00
+Median:   849.00
+Mean:     781.22
+Maximum:  1238.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  3.24
+Median:   3.61
+Mean:     3.64
+Maximum:  4.22
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
+DurationHours: 392.8
+Flow records: 2358
+CXR events:   4
+
+Patient 48
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.05
+Mean:     3.02
+Maximum:  20.78
+
+LOWESSFluidOutput
+------------------
+Minimum:  2.00
+Median:   257.50
+Mean:     238.76
+Maximum:  380.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.33
+Median:   0.85
+Mean:     0.84
+Maximum:  1.20
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 59.8
+Flow records: 360
 CXR events:   1
 
 Patient 49
@@ -1496,30 +1496,30 @@ Patient 49
 
 AirLeakFlow
 ------------
-Minimum:  30.87
-Median:   123.67
-Mean:     130.89
-Maximum:  347.38
+Minimum:  158.74
+Median:   717.45
+Mean:     743.69
+Maximum:  3002.11
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   98.00
-Mean:     94.36
-Maximum:  154.00
+Minimum:  3.00
+Median:   634.00
+Mean:     593.03
+Maximum:  964.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.55
-Median:   1.07
-Mean:     1.11
-Maximum:  1.80
+Minimum:  0.65
+Median:   1.04
+Mean:     1.04
+Maximum:  1.53
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 62.8
-Flow records: 378
+TOptimal:     92
+DurationHours: 115.8
+Flow records: 696
 CXR events:   2
 
 Patient 50
@@ -1527,30 +1527,30 @@ Patient 50
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   6.62
-Mean:     6.67
-Maximum:  27.39
+Minimum:  700.57
+Median:   1268.21
+Mean:     1310.01
+Maximum:  4186.16
 
 LOWESSFluidOutput
 ------------------
 Minimum:  1.00
-Median:   74.00
-Mean:     72.29
-Maximum:  120.00
+Median:   466.00
+Mean:     430.70
+Maximum:  675.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.41
-Median:   1.91
-Mean:     1.93
-Maximum:  2.33
+Minimum:  0.34
+Median:   0.74
+Mean:     0.74
+Maximum:  1.16
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
+TOptimal:     41
+DurationHours: 64.8
+Flow records: 390
 CXR events:   1
 
 Patient 51
@@ -1558,61 +1558,61 @@ Patient 51
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   7.47
-Mean:     7.40
-Maximum:  28.03
+Minimum:  11.75
+Median:   53.99
+Mean:     57.36
+Maximum:  124.56
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   147.50
-Mean:     135.53
-Maximum:  224.00
+Minimum:  2.00
+Median:   921.00
+Mean:     861.76
+Maximum:  1345.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.70
-Median:   1.16
-Mean:     1.14
-Maximum:  1.46
+Minimum:  2.51
+Median:   3.05
+Mean:     3.06
+Maximum:  3.56
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+TOptimal:     383
+DurationHours: 406.8
+Flow records: 2442
+CXR events:   4
 
 Patient 52
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  1.24
-Median:   12.60
-Mean:     12.70
-Maximum:  45.69
+Minimum:  14.90
+Median:   59.35
+Mean:     70.36
+Maximum:  210.00
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   427.00
-Mean:     387.90
-Maximum:  592.00
+Minimum:  1.00
+Median:   207.00
+Mean:     189.89
+Maximum:  301.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.36
-Median:   0.81
-Mean:     0.81
-Maximum:  1.20
+Minimum:  2.39
+Median:   3.05
+Mean:     2.95
+Maximum:  3.78
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
+DurationHours: 55.8
+Flow records: 336
 CXR events:   1
 
 Patient 53
@@ -1620,24 +1620,55 @@ Patient 53
 
 AirLeakFlow
 ------------
-Minimum:  328.70
-Median:   643.08
-Mean:     669.75
-Maximum:  2358.57
+Minimum:  3.40
+Median:   30.00
+Mean:     35.88
+Maximum:  112.60
 
 LOWESSFluidOutput
 ------------------
-Minimum:  6.00
-Median:   322.00
-Mean:     289.73
-Maximum:  470.00
+Minimum:  2.00
+Median:   262.00
+Mean:     248.60
+Maximum:  409.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.23
-Median:   1.68
-Mean:     1.69
-Maximum:  2.25
+Minimum:  1.44
+Median:   1.80
+Mean:     1.81
+Maximum:  2.35
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   2
+
+Patient 54
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  118.86
+Median:   214.93
+Mean:     217.61
+Maximum:  515.58
+
+LOWESSFluidOutput
+------------------
+Minimum:  1.00
+Median:   136.50
+Mean:     125.28
+Maximum:  196.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.20
+Median:   0.50
+Mean:     0.54
+Maximum:  1.05
 
 Other Information
 -----------------
@@ -1646,153 +1677,122 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
-Patient 54
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  942.78
-Median:   2065.94
-Mean:     2117.31
-Maximum:  6000.00
-
-LOWESSFluidOutput
-------------------
-Minimum:  2.00
-Median:   595.50
-Mean:     553.55
-Maximum:  854.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  -0.09
-Median:   0.88
-Mean:     0.76
-Maximum:  1.46
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 366.8
-Flow records: 2202
-CXR events:   3
-
 Patient 55
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  162.63
-Median:   493.24
-Mean:     512.53
-Maximum:  2822.91
+Minimum:  71.84
+Median:   161.18
+Mean:     164.94
+Maximum:  774.40
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   1489.00
-Mean:     1378.35
-Maximum:  2140.00
+Minimum:  3.00
+Median:   235.50
+Mean:     210.93
+Maximum:  318.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  3.48
-Median:   4.03
-Mean:     4.04
-Maximum:  4.59
+Minimum:  0.90
+Median:   1.41
+Mean:     1.40
+Maximum:  1.70
 
 Other Information
 -----------------
-TOptimal:     391
-DurationHours: 414.8
-Flow records: 2490
-CXR events:   4
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 56
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  1126.35
-Median:   2150.07
-Mean:     2272.75
-Maximum:  5126.77
+Minimum:  586.81
+Median:   1191.81
+Mean:     1196.47
+Maximum:  2221.50
 
 LOWESSFluidOutput
 ------------------
 Minimum:  4.00
-Median:   768.00
-Mean:     694.64
-Maximum:  1095.00
+Median:   1164.50
+Mean:     1096.54
+Maximum:  1700.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  3.93
-Median:   4.20
-Mean:     4.20
-Maximum:  4.56
+Minimum:  3.17
+Median:   3.59
+Mean:     3.60
+Maximum:  4.11
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 144.8
-Flow records: 870
-CXR events:   2
+DurationHours: 225.8
+Flow records: 1356
+CXR events:   3
 
 Patient 57
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  1452.40
-Median:   3201.84
-Mean:     3187.73
-Maximum:  6000.00
+Minimum:  0.00
+Median:   7.21
+Mean:     7.75
+Maximum:  31.01
 
 LOWESSFluidOutput
 ------------------
-Minimum:  1.00
-Median:   1360.00
-Mean:     1275.03
-Maximum:  1991.00
+Minimum:  4.00
+Median:   202.50
+Mean:     193.91
+Maximum:  307.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.51
-Median:   1.20
-Mean:     1.20
-Maximum:  1.88
+Minimum:  2.79
+Median:   3.19
+Mean:     3.18
+Maximum:  3.47
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 412.8
-Flow records: 2478
-CXR events:   4
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 58
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  79.00
-Median:   197.65
-Mean:     210.52
-Maximum:  957.75
+Minimum:  22.00
+Median:   53.57
+Mean:     54.42
+Maximum:  173.76
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   204.50
-Mean:     185.34
-Maximum:  265.00
+Minimum:  1.00
+Median:   62.00
+Mean:     58.57
+Maximum:  89.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.55
-Median:   2.77
-Mean:     2.77
-Maximum:  3.09
+Minimum:  -0.50
+Median:   0.16
+Mean:     0.16
+Maximum:  0.74
 
 Other Information
 -----------------
@@ -1806,24 +1806,24 @@ Patient 59
 
 AirLeakFlow
 ------------
-Minimum:  28.90
-Median:   71.16
-Mean:     71.09
-Maximum:  124.40
+Minimum:  63.49
+Median:   149.22
+Mean:     169.21
+Maximum:  945.11
 
 LOWESSFluidOutput
 ------------------
 Minimum:  2.00
-Median:   199.00
-Mean:     178.18
-Maximum:  265.00
+Median:   141.00
+Mean:     129.28
+Maximum:  191.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.56
-Median:   1.96
-Mean:     1.95
-Maximum:  2.29
+Minimum:  0.68
+Median:   1.37
+Mean:     1.32
+Maximum:  1.83
 
 Other Information
 -----------------
@@ -1837,61 +1837,61 @@ Patient 60
 
 AirLeakFlow
 ------------
-Minimum:  18.60
-Median:   101.09
-Mean:     144.10
-Maximum:  589.38
+Minimum:  1.48
+Median:   18.22
+Mean:     18.61
+Maximum:  58.59
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   411.50
-Mean:     381.51
-Maximum:  571.00
+Median:   971.00
+Mean:     912.94
+Maximum:  1452.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.08
-Median:   0.36
-Mean:     0.36
-Maximum:  0.70
+Minimum:  2.30
+Median:   2.76
+Mean:     2.76
+Maximum:  3.33
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 68.8
-Flow records: 414
-CXR events:   1
+DurationHours: 261.8
+Flow records: 1572
+CXR events:   2
 
 Patient 61
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  122.06
-Median:   296.87
-Mean:     331.48
-Maximum:  966.21
+Minimum:  0.00
+Median:   8.93
+Mean:     10.65
+Maximum:  53.63
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   188.00
-Mean:     168.35
-Maximum:  260.00
+Minimum:  4.00
+Median:   202.00
+Mean:     189.33
+Maximum:  297.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.12
-Median:   0.35
-Mean:     0.31
-Maximum:  0.58
+Minimum:  0.49
+Median:   0.89
+Mean:     0.89
+Maximum:  1.15
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
+DurationHours: 65.8
+Flow records: 396
 CXR events:   1
 
 Patient 62
@@ -1899,148 +1899,86 @@ Patient 62
 
 AirLeakFlow
 ------------
-Minimum:  2.48
-Median:   22.22
-Mean:     24.17
-Maximum:  65.92
+Minimum:  32.00
+Median:   173.67
+Mean:     282.41
+Maximum:  1351.33
 
 LOWESSFluidOutput
 ------------------
 Minimum:  1.00
-Median:   317.00
-Mean:     298.41
-Maximum:  458.00
+Median:   155.00
+Mean:     144.78
+Maximum:  228.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.16
-Median:   0.55
-Mean:     0.55
-Maximum:  1.02
+Minimum:  0.49
+Median:   1.04
+Mean:     1.14
+Maximum:  1.78
 
 Other Information
 -----------------
-TOptimal:     114
-DurationHours: 137.8
-Flow records: 828
-CXR events:   2
+TOptimal:     67
+DurationHours: 90.8
+Flow records: 546
+CXR events:   3
 
 Patient 63
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   18.31
-Mean:     18.41
-Maximum:  97.48
+Minimum:  137.82
+Median:   431.63
+Mean:     438.94
+Maximum:  1607.50
 
 LOWESSFluidOutput
 ------------------
-Minimum:  5.00
-Median:   1311.00
-Mean:     1221.11
-Maximum:  1936.00
+Minimum:  3.00
+Median:   172.50
+Mean:     153.41
+Maximum:  241.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.03
-Median:   0.58
-Mean:     0.59
-Maximum:  1.17
+Minimum:  0.07
+Median:   0.45
+Mean:     0.43
+Maximum:  0.72
 
 Other Information
 -----------------
-TOptimal:     332
-DurationHours: 355.8
-Flow records: 2136
-CXR events:   4
+TOptimal:     25
+DurationHours: 48.8
+Flow records: 294
+CXR events:   1
 
 Patient 64
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  30.21
-Median:   70.79
-Mean:     77.01
-Maximum:  179.50
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   718.00
-Mean:     662.03
-Maximum:  1017.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  -0.50
-Median:   0.09
-Mean:     0.09
-Maximum:  0.67
-
-Other Information
------------------
-TOptimal:     351
-DurationHours: 374.8
-Flow records: 2250
-CXR events:   3
-
-Patient 65
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  13.23
-Median:   37.31
-Mean:     38.27
-Maximum:  142.98
+Minimum:  0.00
+Median:   1.63
+Mean:     2.30
+Maximum:  12.16
 
 LOWESSFluidOutput
 ------------------
 Minimum:  2.00
-Median:   405.00
-Mean:     382.35
-Maximum:  616.00
+Median:   142.00
+Mean:     127.52
+Maximum:  185.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.77
-Median:   1.31
-Mean:     1.31
-Maximum:  1.80
-
-Other Information
------------------
-TOptimal:     83
-DurationHours: 106.8
-Flow records: 642
-CXR events:   1
-
-Patient 66
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  170.23
-Median:   326.70
-Mean:     331.51
-Maximum:  661.65
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   47.50
-Mean:     43.84
-Maximum:  68.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.42
-Median:   0.93
-Mean:     0.96
-Maximum:  1.57
+Minimum:  2.66
+Median:   3.04
+Mean:     3.06
+Maximum:  3.63
 
 Other Information
 -----------------
@@ -2049,66 +1987,128 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
+Patient 65
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  61.94
+Median:   186.10
+Mean:     196.12
+Maximum:  931.03
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.42
+Median:   0.74
+Mean:     0.75
+Maximum:  1.25
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 76.8
+Flow records: 462
+CXR events:   2
+
+Patient 66
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  179.53
+Median:   378.16
+Mean:     430.60
+Maximum:  1823.37
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   1388.50
+Mean:     1278.77
+Maximum:  1984.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.48
+Median:   1.00
+Mean:     0.99
+Maximum:  1.45
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 163.8
+Flow records: 984
+CXR events:   3
+
 Patient 67
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  4.38
-Median:   91.91
-Mean:     161.01
-Maximum:  1180.77
+Minimum:  89.16
+Median:   209.74
+Mean:     215.31
+Maximum:  768.30
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   567.00
-Mean:     535.38
-Maximum:  826.00
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.75
-Median:   2.39
-Mean:     2.41
-Maximum:  2.98
+Minimum:  0.29
+Median:   0.82
+Mean:     0.82
+Maximum:  1.41
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 174.8
-Flow records: 1050
-CXR events:   2
+TOptimal:     21
+DurationHours: 60.8
+Flow records: 366
+CXR events:   1
 
 Patient 68
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  430.41
-Median:   844.33
-Mean:     857.37
-Maximum:  2657.68
+Minimum:  0.00
+Median:   10.84
+Mean:     12.39
+Maximum:  81.65
 
 LOWESSFluidOutput
 ------------------
-Minimum:  13.00
-Median:   372.50
-Mean:     349.27
-Maximum:  553.00
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.00
-Median:   0.35
-Mean:     0.37
-Maximum:  1.01
+Minimum:  0.19
+Median:   0.74
+Mean:     0.73
+Maximum:  1.39
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 57.8
-Flow records: 348
+DurationHours: 47.8
+Flow records: 288
 CXR events:   1
 
 Patient 69
@@ -2116,41 +2116,41 @@ Patient 69
 
 AirLeakFlow
 ------------
-Minimum:  810.15
-Median:   1808.85
-Mean:     2049.47
-Maximum:  6000.00
+Minimum:  302.08
+Median:   714.69
+Mean:     747.21
+Maximum:  1959.04
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   622.50
-Mean:     571.52
-Maximum:  897.00
+Minimum:  4.00
+Median:   250.00
+Mean:     234.11
+Maximum:  361.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.97
-Median:   2.67
-Mean:     2.63
-Maximum:  3.35
+Minimum:  2.86
+Median:   3.13
+Mean:     3.14
+Maximum:  3.58
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 228.8
-Flow records: 1374
-CXR events:   3
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 70
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  121.00
-Median:   326.57
-Mean:     359.66
-Maximum:  1295.17
+Minimum:  0.00
+Median:   0.39
+Mean:     1.90
+Maximum:  24.34
 
 LOWESSFluidOutput
 ------------------
@@ -2161,78 +2161,78 @@ Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.02
-Median:   0.46
-Mean:     0.43
-Maximum:  0.72
+Minimum:  2.37
+Median:   3.08
+Mean:     3.13
+Maximum:  3.71
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 59.8
-Flow records: 360
-CXR events:   1
+TOptimal:     144
+DurationHours: 167.8
+Flow records: 1008
+CXR events:   2
 
 Patient 71
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  222.33
-Median:   558.31
-Mean:     615.53
-Maximum:  2753.75
+Minimum:  459.34
+Median:   870.16
+Mean:     925.31
+Maximum:  3014.84
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   318.50
-Mean:     297.76
-Maximum:  472.00
+Minimum:  8.00
+Median:   485.00
+Mean:     439.45
+Maximum:  667.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.29
-Median:   1.13
-Mean:     1.09
-Maximum:  1.58
+Minimum:  0.53
+Median:   0.96
+Mean:     0.96
+Maximum:  1.29
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 67.8
-Flow records: 408
-CXR events:   2
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 72
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  16.20
-Median:   46.38
-Mean:     52.91
-Maximum:  129.85
+Minimum:  0.00
+Median:   0.60
+Mean:     1.70
+Maximum:  15.00
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   911.00
-Mean:     853.01
-Maximum:  1321.00
+Minimum:  0.00
+Median:   154.00
+Mean:     138.43
+Maximum:  205.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.33
-Median:   2.74
-Mean:     2.75
-Maximum:  3.21
+Minimum:  3.18
+Median:   3.54
+Mean:     3.54
+Maximum:  3.91
 
 Other Information
 -----------------
-TOptimal:     157
-DurationHours: 180.8
-Flow records: 1086
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
 CXR events:   2
 
 Patient 73
@@ -2240,86 +2240,241 @@ Patient 73
 
 AirLeakFlow
 ------------
-Minimum:  139.25
-Median:   475.45
-Mean:     553.20
-Maximum:  1624.12
+Minimum:  45.78
+Median:   96.98
+Mean:     100.32
+Maximum:  211.68
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   208.00
-Mean:     198.74
-Maximum:  321.00
+Minimum:  3.00
+Median:   1003.50
+Mean:     930.59
+Maximum:  1464.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.41
-Median:   2.90
-Mean:     2.92
-Maximum:  3.31
+Minimum:  -0.49
+Median:   0.07
+Mean:     0.08
+Maximum:  0.50
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+TOptimal:     198
+DurationHours: 221.8
+Flow records: 1332
+CXR events:   3
 
 Patient 74
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  71.00
-Median:   177.22
-Mean:     186.16
-Maximum:  688.94
+Minimum:  142.68
+Median:   450.90
+Mean:     532.58
+Maximum:  2101.06
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   329.00
-Mean:     304.38
-Maximum:  474.00
+Minimum:  2.00
+Median:   725.50
+Mean:     679.99
+Maximum:  1071.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.13
-Median:   0.56
-Mean:     0.60
-Maximum:  1.44
+Minimum:  -0.38
+Median:   0.29
+Mean:     0.35
+Maximum:  1.06
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 130.8
-Flow records: 786
-CXR events:   2
+TOptimal:     248
+DurationHours: 271.8
+Flow records: 1632
+CXR events:   5
 
 Patient 75
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  52.21
-Median:   236.15
-Mean:     282.27
-Maximum:  832.92
+Minimum:  113.91
+Median:   237.32
+Mean:     247.42
+Maximum:  607.65
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   98.50
-Mean:     86.06
-Maximum:  128.00
+Median:   363.00
+Mean:     347.64
+Maximum:  567.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.59
-Median:   2.97
-Mean:     2.96
-Maximum:  3.34
+Minimum:  0.24
+Median:   0.77
+Mean:     0.79
+Maximum:  1.22
+
+Other Information
+-----------------
+TOptimal:     72
+DurationHours: 95.8
+Flow records: 576
+CXR events:   2
+
+Patient 76
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  490.73
+Median:   943.20
+Mean:     958.72
+Maximum:  3152.90
+
+LOWESSFluidOutput
+------------------
+Minimum:  9.00
+Median:   412.50
+Mean:     382.07
+Maximum:  595.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  2.69
+Median:   3.35
+Mean:     3.36
+Maximum:  3.84
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   2
+
+Patient 77
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  44.45
+Median:   115.56
+Mean:     121.81
+Maximum:  336.62
+
+LOWESSFluidOutput
+------------------
+Minimum:  8.00
+Median:   380.50
+Mean:     368.36
+Maximum:  606.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.10
+Median:   0.66
+Mean:     0.71
+Maximum:  1.55
+
+Other Information
+-----------------
+TOptimal:     21
+DurationHours: 44.8
+Flow records: 270
+CXR events:   2
+
+Patient 78
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   6.41
+Mean:     6.86
+Maximum:  40.58
+
+LOWESSFluidOutput
+------------------
+Minimum:  3.00
+Median:   408.00
+Mean:     374.05
+Maximum:  591.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.53
+Median:   2.21
+Mean:     2.23
+Maximum:  2.72
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 86.8
+Flow records: 522
+CXR events:   1
+
+Patient 79
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  7.94
+Median:   29.17
+Mean:     31.63
+Maximum:  76.91
+
+LOWESSFluidOutput
+------------------
+Minimum:  2.00
+Median:   98.00
+Mean:     92.77
+Maximum:  148.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  2.68
+Median:   3.09
+Mean:     3.09
+Maximum:  3.37
+
+Other Information
+-----------------
+TOptimal:     21
+DurationHours: 53.8
+Flow records: 324
+CXR events:   1
+
+Patient 80
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  45.00
+Median:   183.99
+Mean:     189.35
+Maximum:  649.65
+
+LOWESSFluidOutput
+------------------
+Minimum:  5.00
+Median:   198.00
+Mean:     194.54
+Maximum:  313.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.07
+Median:   0.29
+Mean:     0.34
+Maximum:  0.81
 
 Other Information
 -----------------
@@ -2328,15 +2483,108 @@ DurationHours: 47.8
 Flow records: 288
 CXR events:   1
 
-Patient 76
+Patient 81
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  7.15
-Median:   110.71
-Mean:     135.84
-Maximum:  481.17
+Minimum:  62.20
+Median:   163.04
+Mean:     170.04
+Maximum:  374.92
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   148.00
+Mean:     136.81
+Maximum:  216.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.44
+Median:   0.21
+Mean:     0.19
+Maximum:  0.59
+
+Other Information
+-----------------
+TOptimal:     21
+DurationHours: 45.8
+Flow records: 276
+CXR events:   1
+
+Patient 82
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  23.49
+Median:   126.71
+Mean:     176.07
+Maximum:  1023.08
+
+LOWESSFluidOutput
+------------------
+Minimum:  1.00
+Median:   177.50
+Mean:     164.64
+Maximum:  264.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.60
+Median:   1.83
+Mean:     1.83
+Maximum:  2.10
+
+Other Information
+-----------------
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
+
+Patient 83
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  261.83
+Median:   537.86
+Mean:     554.60
+Maximum:  1352.99
+
+LOWESSFluidOutput
+------------------
+Minimum:  1.00
+Median:   251.50
+Mean:     219.81
+Maximum:  358.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.67
+Median:   1.09
+Mean:     1.10
+Maximum:  1.67
+
+Other Information
+-----------------
+TOptimal:     37
+DurationHours: 60.8
+Flow records: 366
+CXR events:   1
+
+Patient 84
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  19.21
+Median:   62.96
+Mean:     68.73
+Maximum:  453.66
 
 LOWESSFluidOutput
 ------------------
@@ -2347,264 +2595,16 @@ Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.76
-Median:   3.84
-Mean:     3.82
-Maximum:  4.76
-
-Other Information
------------------
-TOptimal:     100
-DurationHours: 413.8
-Flow records: 2484
-CXR events:   6
-
-Patient 77
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  0.00
-Median:   0.02
-Mean:     1.85
-Maximum:  20.52
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   153.50
-Mean:     140.43
-Maximum:  241.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.07
-Median:   0.56
-Mean:     0.58
-Maximum:  1.11
+Minimum:  1.19
+Median:   1.64
+Mean:     1.68
+Maximum:  2.21
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 67.8
-Flow records: 408
-CXR events:   1
-
-Patient 78
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  0.00
-Median:   0.69
-Mean:     2.18
-Maximum:  14.27
-
-LOWESSFluidOutput
-------------------
-Minimum:  2.00
-Median:   248.00
-Mean:     221.91
-Maximum:  335.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  2.59
-Median:   2.89
-Mean:     2.89
-Maximum:  3.19
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 56.8
-Flow records: 342
-CXR events:   1
-
-Patient 79
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  46.76
-Median:   100.60
-Mean:     117.86
-Maximum:  312.72
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   212.00
-Mean:     204.10
-Maximum:  330.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.01
-Median:   0.65
-Mean:     0.64
-Maximum:  0.97
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
-
-Patient 80
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  2.55
-Median:   19.56
-Mean:     20.29
-Maximum:  62.54
-
-LOWESSFluidOutput
-------------------
-Minimum:  1.00
-Median:   120.50
-Mean:     107.34
-Maximum:  162.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.98
-Median:   1.49
-Mean:     1.51
-Maximum:  2.02
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   3
-
-Patient 81
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  18.31
-Median:   38.86
-Mean:     39.43
-Maximum:  137.16
-
-LOWESSFluidOutput
-------------------
-Minimum:  3.00
-Median:   686.50
-Mean:     635.31
-Maximum:  944.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  -0.26
-Median:   0.25
-Mean:     0.25
-Maximum:  1.01
-
-Other Information
------------------
-TOptimal:     82
-DurationHours: 105.8
-Flow records: 636
-CXR events:   1
-
-Patient 82
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  125.25
-Median:   245.67
-Mean:     247.76
-Maximum:  437.62
-
-LOWESSFluidOutput
-------------------
-Minimum:  3.00
-Median:   301.00
-Mean:     277.50
-Maximum:  455.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  -0.04
-Median:   0.43
-Mean:     0.41
-Maximum:  0.81
-
-Other Information
------------------
-TOptimal:     24
-DurationHours: 63.8
-Flow records: 384
-CXR events:   1
-
-Patient 83
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  246.69
-Median:   491.47
-Mean:     499.96
-Maximum:  1407.34
-
-LOWESSFluidOutput
-------------------
-Minimum:  6.00
-Median:   855.50
-Mean:     791.47
-Maximum:  1217.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  2.81
-Median:   3.37
-Mean:     3.41
-Maximum:  4.19
-
-Other Information
------------------
-TOptimal:     76
-DurationHours: 219.8
-Flow records: 1320
-CXR events:   2
-
-Patient 84
-============================================================
-
-AirLeakFlow
-------------
-Minimum:  0.00
-Median:   0.23
-Mean:     1.27
-Maximum:  13.59
-
-LOWESSFluidOutput
-------------------
-Minimum:  0.00
-Median:   457.50
-Mean:     416.48
-Maximum:  636.00
-
-MeasuredPleuralPressure
-----------------------
-Minimum:  0.16
-Median:   0.66
-Mean:     0.69
-Maximum:  1.22
-
-Other Information
------------------
-TOptimal:     70
-DurationHours: 93.8
-Flow records: 564
+DurationHours: 80.8
+Flow records: 486
 CXR events:   1
 
 Patient 85
@@ -2612,61 +2612,61 @@ Patient 85
 
 AirLeakFlow
 ------------
-Minimum:  360.92
-Median:   720.56
-Mean:     749.92
-Maximum:  2386.61
+Minimum:  119.98
+Median:   254.55
+Mean:     258.54
+Maximum:  889.73
 
 LOWESSFluidOutput
 ------------------
 Minimum:  3.00
-Median:   184.00
-Mean:     167.56
-Maximum:  250.00
+Median:   231.00
+Mean:     219.15
+Maximum:  355.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.20
-Median:   0.54
-Mean:     0.56
-Maximum:  1.37
+Minimum:  0.25
+Median:   0.72
+Mean:     0.71
+Maximum:  0.99
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+TOptimal:     52
+DurationHours: 75.8
+Flow records: 456
+CXR events:   2
 
 Patient 86
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  10.69
-Median:   55.39
-Mean:     56.99
-Maximum:  293.97
+Minimum:  0.00
+Median:   1.03
+Mean:     3.07
+Maximum:  32.35
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   175.00
-Mean:     162.28
-Maximum:  233.00
+Minimum:  2.00
+Median:   99.50
+Mean:     95.55
+Maximum:  166.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.29
-Median:   0.16
-Mean:     0.15
-Maximum:  0.60
+Minimum:  1.90
+Median:   2.27
+Mean:     2.26
+Maximum:  2.51
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 50.8
-Flow records: 306
+DurationHours: 47.8
+Flow records: 288
 CXR events:   1
 
 Patient 87
@@ -2674,92 +2674,92 @@ Patient 87
 
 AirLeakFlow
 ------------
-Minimum:  373.39
-Median:   1474.86
-Mean:     1499.12
-Maximum:  6000.00
+Minimum:  18.72
+Median:   78.16
+Mean:     100.74
+Maximum:  597.46
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   967.50
-Mean:     896.21
-Maximum:  1457.00
+Minimum:  1.00
+Median:   199.00
+Mean:     181.55
+Maximum:  285.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.30
-Median:   0.57
+Minimum:  0.16
+Median:   0.67
 Mean:     0.67
-Maximum:  1.74
+Maximum:  1.03
 
 Other Information
 -----------------
-TOptimal:     168
-DurationHours: 191.8
-Flow records: 1152
-CXR events:   5
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 88
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  135.66
-Median:   408.26
-Mean:     428.70
-Maximum:  1972.21
+Minimum:  24.89
+Median:   52.89
+Mean:     55.73
+Maximum:  163.74
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   1351.50
-Mean:     1270.98
-Maximum:  1995.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.95
-Median:   2.91
-Mean:     2.96
-Maximum:  4.15
+Minimum:  -0.21
+Median:   0.06
+Mean:     0.07
+Maximum:  0.44
 
 Other Information
 -----------------
-TOptimal:     256
-DurationHours: 279.8
-Flow records: 1680
-CXR events:   3
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   1
 
 Patient 89
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  18.50
-Median:   51.28
-Mean:     57.24
-Maximum:  211.61
+Minimum:  0.00
+Median:   2.70
+Mean:     3.17
+Maximum:  18.60
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   291.00
-Mean:     266.24
-Maximum:  400.00
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.50
-Median:   -0.16
-Mean:     -0.18
-Maximum:  0.26
+Minimum:  1.25
+Median:   1.63
+Mean:     1.63
+Maximum:  2.19
 
 Other Information
 -----------------
-TOptimal:     32
-DurationHours: 55.8
-Flow records: 336
+TOptimal:     24
+DurationHours: 88.8
+Flow records: 534
 CXR events:   1
 
 Patient 90
@@ -2767,30 +2767,30 @@ Patient 90
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   7.97
-Mean:     9.34
-Maximum:  43.85
+Minimum:  347.21
+Median:   717.17
+Mean:     746.21
+Maximum:  3078.86
 
 LOWESSFluidOutput
 ------------------
-Minimum:  4.00
-Median:   246.00
-Mean:     235.02
-Maximum:  366.00
+Minimum:  1.00
+Median:   128.00
+Mean:     117.97
+Maximum:  184.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.09
-Median:   0.65
-Mean:     0.67
-Maximum:  1.08
+Minimum:  1.64
+Median:   2.49
+Mean:     2.52
+Maximum:  3.40
 
 Other Information
 -----------------
-TOptimal:     21
-DurationHours: 44.8
-Flow records: 270
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
 CXR events:   1
 
 Patient 91
@@ -2798,30 +2798,30 @@ Patient 91
 
 AirLeakFlow
 ------------
-Minimum:  4.37
-Median:   26.38
-Mean:     26.74
-Maximum:  103.94
+Minimum:  3.90
+Median:   41.69
+Mean:     55.23
+Maximum:  201.46
 
 LOWESSFluidOutput
 ------------------
-Minimum:  4.00
-Median:   233.50
-Mean:     219.66
-Maximum:  355.00
+Minimum:  7.00
+Median:   208.00
+Mean:     193.66
+Maximum:  295.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  1.85
-Median:   2.20
-Mean:     2.23
-Maximum:  2.93
+Minimum:  0.54
+Median:   1.17
+Mean:     1.17
+Maximum:  1.69
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 58.8
-Flow records: 354
+DurationHours: 47.8
+Flow records: 288
 CXR events:   1
 
 Patient 92
@@ -2829,154 +2829,154 @@ Patient 92
 
 AirLeakFlow
 ------------
-Minimum:  520.28
-Median:   1084.59
-Mean:     1115.38
-Maximum:  4763.30
+Minimum:  294.50
+Median:   567.16
+Mean:     581.40
+Maximum:  2059.52
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   191.00
-Mean:     174.88
-Maximum:  289.00
+Median:   115.00
+Mean:     106.84
+Maximum:  170.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.54
-Median:   2.95
-Mean:     2.94
-Maximum:  3.29
+Minimum:  0.12
+Median:   0.56
+Mean:     0.63
+Maximum:  1.31
 
 Other Information
 -----------------
-TOptimal:     75
-DurationHours: 98.8
-Flow records: 594
-CXR events:   1
+TOptimal:     24
+DurationHours: 47.8
+Flow records: 288
+CXR events:   2
 
 Patient 93
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  416.37
-Median:   1505.51
-Mean:     1847.51
-Maximum:  6000.00
+Minimum:  527.37
+Median:   1183.65
+Mean:     1213.76
+Maximum:  3913.78
 
 LOWESSFluidOutput
 ------------------
-Minimum:  0.00
-Median:   106.00
-Mean:     101.86
-Maximum:  176.00
+Minimum:  2.00
+Median:   834.50
+Mean:     776.29
+Maximum:  1236.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.50
-Median:   0.11
-Mean:     0.05
-Maximum:  0.55
+Minimum:  0.19
+Median:   0.69
+Mean:     0.68
+Maximum:  1.14
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+DurationHours: 245.8
+Flow records: 1476
+CXR events:   3
 
 Patient 94
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  0.00
-Median:   4.44
-Mean:     5.52
-Maximum:  24.97
+Minimum:  211.79
+Median:   521.91
+Mean:     534.33
+Maximum:  1774.63
 
 LOWESSFluidOutput
 ------------------
-Minimum:  2.00
-Median:   2000.50
-Mean:     1862.10
-Maximum:  2945.00
+Minimum:  3.00
+Median:   741.50
+Mean:     691.81
+Maximum:  1057.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.18
-Median:   0.68
-Mean:     0.62
-Maximum:  1.17
+Minimum:  1.16
+Median:   1.79
+Mean:     1.76
+Maximum:  2.37
 
 Other Information
 -----------------
-TOptimal:     233
-DurationHours: 256.8
-Flow records: 1542
-CXR events:   4
+TOptimal:     121
+DurationHours: 144.8
+Flow records: 870
+CXR events:   2
 
 Patient 95
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  299.33
-Median:   498.32
-Mean:     509.15
-Maximum:  1675.18
+Minimum:  60.80
+Median:   127.36
+Mean:     129.20
+Maximum:  383.25
 
 LOWESSFluidOutput
 ------------------
 Minimum:  0.00
-Median:   105.50
-Mean:     99.85
-Maximum:  166.00
+Median:   241.00
+Mean:     221.00
+Maximum:  352.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.10
-Median:   0.93
-Mean:     0.79
-Maximum:  1.35
+Minimum:  0.01
+Median:   0.40
+Mean:     0.40
+Maximum:  0.80
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+DurationHours: 145.8
+Flow records: 876
+CXR events:   3
 
 Patient 96
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  24.95
-Median:   135.50
-Mean:     162.27
-Maximum:  1146.17
+Minimum:  0.00
+Median:   18.64
+Mean:     27.92
+Maximum:  157.53
 
 LOWESSFluidOutput
 ------------------
 Minimum:  1.00
-Median:   392.50
-Mean:     379.58
-Maximum:  612.00
+Median:   329.00
+Mean:     312.25
+Maximum:  481.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.44
-Median:   -0.07
-Mean:     -0.08
-Maximum:  0.35
+Minimum:  2.67
+Median:   3.13
+Mean:     3.16
+Maximum:  3.80
 
 Other Information
 -----------------
-TOptimal:     114
-DurationHours: 137.8
-Flow records: 828
+TOptimal:     102
+DurationHours: 125.8
+Flow records: 756
 CXR events:   2
 
 Patient 97
@@ -2984,86 +2984,86 @@ Patient 97
 
 AirLeakFlow
 ------------
-Minimum:  7.67
-Median:   61.26
-Mean:     111.74
-Maximum:  527.30
+Minimum:  136.23
+Median:   423.33
+Mean:     420.94
+Maximum:  1631.08
 
 LOWESSFluidOutput
 ------------------
 Minimum:  2.00
-Median:   162.00
-Mean:     148.81
-Maximum:  213.00
+Median:   1476.50
+Mean:     1378.83
+Maximum:  2144.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  0.25
-Median:   0.77
-Mean:     0.75
-Maximum:  1.17
+Minimum:  -0.24
+Median:   0.59
+Mean:     0.53
+Maximum:  1.24
 
 Other Information
 -----------------
 TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+DurationHours: 415.8
+Flow records: 2496
+CXR events:   6
 
 Patient 98
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  73.79
-Median:   182.34
-Mean:     200.88
-Maximum:  589.97
+Minimum:  90.34
+Median:   323.63
+Mean:     379.78
+Maximum:  2179.24
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   225.00
-Mean:     200.49
-Maximum:  301.00
+Minimum:  2.00
+Median:   1847.00
+Mean:     1728.41
+Maximum:  2734.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.03
-Median:   0.38
-Mean:     0.36
-Maximum:  0.73
+Minimum:  0.99
+Median:   1.89
+Mean:     1.88
+Maximum:  2.65
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 47.8
-Flow records: 288
-CXR events:   1
+TOptimal:     392
+DurationHours: 415.8
+Flow records: 2496
+CXR events:   4
 
 Patient 99
 ============================================================
 
 AirLeakFlow
 ------------
-Minimum:  76.45
-Median:   344.80
-Mean:     455.58
-Maximum:  2633.05
+Minimum:  475.90
+Median:   847.06
+Mean:     842.89
+Maximum:  2046.47
 
 LOWESSFluidOutput
 ------------------
-Minimum:  3.00
-Median:   180.00
-Mean:     166.04
-Maximum:  260.00
+Minimum:  0.00
+Median:   92.00
+Mean:     87.97
+Maximum:  141.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  -0.18
-Median:   0.18
-Mean:     0.16
-Maximum:  0.53
+Minimum:  2.98
+Median:   3.27
+Mean:     3.28
+Maximum:  3.82
 
 Other Information
 -----------------
@@ -3077,10 +3077,10 @@ Patient 100
 
 AirLeakFlow
 ------------
-Minimum:  9.94
-Median:   36.52
-Mean:     36.29
-Maximum:  103.24
+Minimum:  54.21
+Median:   217.60
+Mean:     237.68
+Maximum:  567.14
 
 LOWESSFluidOutput
 ------------------
@@ -3091,15 +3091,15 @@ Maximum:  0.00
 
 MeasuredPleuralPressure
 ----------------------
-Minimum:  2.47
-Median:   3.11
-Mean:     3.03
-Maximum:  3.55
+Minimum:  1.50
+Median:   2.44
+Mean:     2.31
+Maximum:  2.84
 
 Other Information
 -----------------
-TOptimal:     24
-DurationHours: 103.8
-Flow records: 624
+TOptimal:     197
+DurationHours: 220.8
+Flow records: 1326
 CXR events:   2
 

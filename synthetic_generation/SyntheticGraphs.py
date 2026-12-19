@@ -12,8 +12,9 @@ from pathlib import Path
 
 import tableFlow
 
-
 BASE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = BASE_DIR.parent
+ORIGINAL_DIR = REPO_ROOT / "original_patient_statistics"
 
 # Refresh the synthetic tables before loading them for plots and statistics.
 tableFlow.export_csv_outputs(output_dir=str(BASE_DIR))
@@ -172,7 +173,7 @@ write_patient_statistics(flow, cxr, ct, stats_patient_ids, synthetic_stats_path)
 comparison_path = BASE_DIR / "patient_statistics_differences.txt"
 write_statistics_comparison(
     synthetic_stats_path,
-    BASE_DIR / "Original_patient_statistics.txt",
+    ORIGINAL_DIR / "Original_patient_statistics.txt",
     comparison_path,
 )
 print("statistics saved:", synthetic_stats_path)
@@ -351,7 +352,9 @@ for row, pid in enumerate(patient_ids):
 
 plt.tight_layout()
 
-out_path = BASE_DIR / "synthetic_patient_flow_plots.png"
+plots_dir = BASE_DIR / "plots"
+plots_dir.mkdir(exist_ok=True)
+out_path = plots_dir / "synthetic_patient_flow_plots.png"
 plt.savefig(out_path, dpi=140)
 
 print("\nsaved:", out_path)
