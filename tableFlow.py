@@ -25,7 +25,10 @@ def round_numeric_columns(df):
         return df.apply(_round_column)
     return round(df, 3)
 
-
+#simulating each patient's ideal tube-removal time as a mix: 62% get exactly 24 hours, 
+#and the rest get a randomly drawn longer stay 
+#(mostly a few days, occasionally 180–412 hours)
+#matching the shape of the real clinical data.
 def sample_t_optimal(num_patients):
     values = np.full(num_patients, 24, dtype=int)
     exact_count = int(round(num_patients * 0.62))
