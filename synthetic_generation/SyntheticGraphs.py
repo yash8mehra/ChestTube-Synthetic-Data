@@ -1,74 +1,34 @@
 """
-Plot AirLeakFlow, LOWESSFluidOutput, MeasuredPleuralPressure, CXR grade events,
-and removal time (TOptimal) for a handful of sample patients.
+Plot flow, fluid, pressure with CXR grades, and removal time for sample patients.
 
 SAMPLE PLOTS FOR THE SYNTHETIC PATIENTS
 """
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
-import re
+import argparse
 from pathlib import Path
 
 import tableFlow
 
-BASE_DIR = Path(__file__).resolve().parent
-REPO_ROOT = BASE_DIR.parent
-ORIGINAL_DIR = REPO_ROOT / "original_patient_statistics"
-
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent / "_scratch"
 # Refresh the synthetic tables before loading them for plots and statistics.
-tableFlow.export_csv_outputs(output_dir=str(BASE_DIR))
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Generate synthetic data and sample plots.")
+    parser.add_argument("--seed", type=int, default=tableFlow.DEFAULT_SEED)
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    args = parser.parse_args()
+    seed = args.seed
+    BASE_DIR = args.output_dir.resolve()
+else:
+    seed = tableFlow.DEFAULT_SEED
+    BASE_DIR = DEFAULT_OUTPUT_DIR
+tableFlow.export_csv_outputs(output_dir=str(BASE_DIR), seed=seed)
 
 # Point these at your synthetic output folder
 FLOW_PATH = BASE_DIR / "flow_pump_events.tab"
 CXR_PATH = BASE_DIR / "cxr_events.tab"
 CT_PATH = BASE_DIR / "ct_removal_time.tab"
-
-
-def extract_patient_statistics(stats_path):
-    patient_stats = {}
-    current_patient = None
-    current_feature = None
-    feature_names = {
-        "AirLeakFlow",
-        "LOWESSFluidOutput",
-        "MeasuredPleuralPressure",
-    }
-
-    with open(stats_path, encoding="utf-8") as stats_file:
-        for line in stats_file:
-            patient_match = re.match(r"Patient (.+)\s*$", line)
-            if patient_match:
-                current_patient = patient_match.group(1)
-                patient_stats[current_patient] = {}
-                current_feature = None
-                continue
-
-            if line.strip() in feature_names:
-                current_feature = line.strip()
-                continue
-
-            if current_patient is None:
-                continue
-
-            metric_match = re.match(
-                r"(Minimum|Median|Mean|Maximum):\s+([-+]?\d*\.?\d+)",
-                line,
-            )
-            if metric_match and current_feature:
-                metric, value = metric_match.groups()
-                patient_stats[current_patient][f"{current_feature}.{metric}"] = float(value)
-                continue
-
-            other_match = re.match(
-                r"(TOptimal|DurationHours|Flow records|CXR events):\s+([-+]?\d*\.?\d+)",
-                line,
-            )
-            if other_match:
-                metric, value = other_match.groups()
-                patient_stats[current_patient][metric] = float(value)
-
-    return patient_stats
 
 
 def write_patient_statistics(flow, cxr, ct, patient_ids, stats_path):
@@ -120,43 +80,6 @@ def write_patient_statistics(flow, cxr, ct, patient_ids, stats_path):
             stats_file.write(patient_stats)
 
 
-def write_statistics_comparison(synthetic_path, original_path, output_path):
-    synthetic = extract_patient_statistics(synthetic_path)
-    original = extract_patient_statistics(original_path)
-    metric_names = sorted(set().union(*(stats.keys() for stats in synthetic.values()), *(stats.keys() for stats in original.values())))
-    rows = []
-
-    for metric in metric_names:
-        synthetic_values = [stats[metric] for stats in synthetic.values() if metric in stats]
-        original_values = [stats[metric] for stats in original.values() if metric in stats]
-        if not synthetic_values or not original_values:
-            continue
-        synthetic_mean = sum(synthetic_values) / len(synthetic_values)
-        original_mean = sum(original_values) / len(original_values)
-        difference = synthetic_mean - original_mean
-        percent_difference = (difference / original_mean * 100) if original_mean else None
-        rows.append((abs(difference), metric, synthetic_mean, original_mean, difference, percent_difference))
-
-    rows.sort(reverse=True)
-    with open(output_path, "w", encoding="utf-8") as report:
-        report.write("MAIN PATIENT STATISTICS DIFFERENCES\n")
-        report.write("===================================\n\n")
-        report.write(f"Synthetic file: {synthetic_path.name}\n")
-        report.write(f"Original file:  {original_path.name}\n")
-        report.write(f"Synthetic patients: {len(synthetic)}\n")
-        report.write(f"Original patients:  {len(original)}\n\n")
-        report.write("Metrics are compared by mean across each file's patients.\n\n")
-        report.write(f"{'Metric':<42}{'Synthetic':>14}{'Original':>14}{'Difference':>14}{'% Difference':>14}\n")
-        report.write("-" * 98 + "\n")
-        for _, metric, synthetic_mean, original_mean, difference, percent_difference in rows:
-            percent_text = f"{percent_difference:,.1f}%" if percent_difference is not None else "N/A"
-            report.write(
-                f"{metric:<42}{synthetic_mean:>14,.2f}{original_mean:>14,.2f}"
-                f"{difference:>14,.2f}{percent_text:>14}\n"
-            )
-
-    return output_path
-
 N_PATIENTS = 5
 GRADE_MAP = {"Z": 0, "O": 1, "T": 2, "TH": 3}
 
@@ -170,14 +93,7 @@ cxr["EventDate"] = pd.to_datetime(cxr["EventDate"])
 stats_patient_ids = sorted(set(flow.StudyID) & set(cxr.StudyID) & set(ct.StudyID))
 synthetic_stats_path = BASE_DIR / "patient_statistics.txt"
 write_patient_statistics(flow, cxr, ct, stats_patient_ids, synthetic_stats_path)
-comparison_path = BASE_DIR / "patient_statistics_differences.txt"
-write_statistics_comparison(
-    synthetic_stats_path,
-    ORIGINAL_DIR / "Original_patient_statistics.txt",
-    comparison_path,
-)
 print("statistics saved:", synthetic_stats_path)
-print("differences saved:", comparison_path)
 
 # Pick patients that have data in all three files and sample randomly across
 # the full common cohort for the printed stats, while keeping the graph grid
@@ -187,12 +103,12 @@ common_ids = list(set(flow.StudyID) & set(cxr.StudyID) & set(ct.StudyID))
 # Random sample for the printed console stats -- use every available patient so
 # we get a realistic spread of durations, not just the longest stays.
 stats_patient_ids = pd.Series(common_ids).sample(
-    n=len(common_ids), random_state=None
+    n=len(common_ids), random_state=seed
 ).tolist()
 
 # Smaller random sample for the actual graph grid
 patient_ids = pd.Series(common_ids).sample(
-    n=min(N_PATIENTS, len(common_ids)), random_state=None
+    n=min(N_PATIENTS, len(common_ids)), random_state=seed
 ).tolist()
 
 fig, axes = plt.subplots(N_PATIENTS, 3, figsize=(16, 3.2 * N_PATIENTS), sharex=False)
@@ -302,7 +218,7 @@ for row, pid in enumerate(patient_ids):
             linewidth=1
         )
 
-    # --- Pressure + CXR grade events ---
+    # --- Pressure ---
     ax = axes[row, 2]
     ax.plot(
         pflow_plot["Timestamp"],
@@ -321,33 +237,42 @@ for row, pid in enumerate(patient_ids):
             linewidth=1
         )
 
-    ax2 = ax.twinx()
-
-    for grade_col, marker in [
-        ("Effusion", "o"),
-        ("PneumothoraxSize", "^"),
-        ("SubcuEmphysema", "s")
+    ax_cxr = ax.twinx()
+    offsets = {"Effusion": -0.08, "PneumothoraxSize": 0.0, "SubcuEmphysema": 0.08}
+    for grade_col, marker, color in [
+        ("Effusion", "o", "tab:purple"),
+        ("PneumothoraxSize", "^", "tab:orange"),
+        ("SubcuEmphysema", "s", "tab:brown"),
     ]:
-        vals = pcxr[grade_col].map(GRADE_MAP)
-
-        ax2.scatter(
+        vals = pcxr[grade_col].map(GRADE_MAP) + offsets[grade_col]
+        ax_cxr.scatter(
             pcxr["EventDate"],
             vals,
             marker=marker,
             s=25,
+            alpha=0.8,
+            color=color,
             label=grade_col,
-            alpha=0.8
         )
-
-    ax2.set_ylim(-0.5, 3.5)
-    ax2.set_yticks([0, 1, 2, 3])
-    ax2.set_yticklabels(["Z", "O", "T", "TH"])
+    ax_cxr.set_ylim(-0.5, 3.5)
+    ax_cxr.set_yticks([0, 1, 2, 3])
+    ax_cxr.set_yticklabels(["Z", "O", "T", "TH"])
+    ax_cxr.set_ylabel("CXR grade")
+    axis_times = pcxr["EventDate"].tolist()
+    if not pflow.empty:
+        axis_times.extend([pflow["Timestamp"].iloc[0], pflow["Timestamp"].iloc[-1]])
+    if removal_time is not None:
+        axis_times.append(removal_time)
+    if axis_times:
+        x_min, x_max = min(axis_times), max(axis_times)
+        padding = max((x_max - x_min) * 0.04, pd.Timedelta(hours=1))
+        ax.set_xlim(x_min - padding, x_max + padding)
 
     if row == 0:
-        ax2.legend(fontsize=6, loc="upper right")
+        ax_cxr.legend(fontsize=6, loc="upper right")
 
     for a in axes[row]:
-        a.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d"))
+        a.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d %Hh"))
         a.tick_params(axis="x", rotation=45, labelsize=7)
 
 plt.tight_layout()

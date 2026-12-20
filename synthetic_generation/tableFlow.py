@@ -12,6 +12,19 @@ GRADE_PROBS = {
     "PneumothoraxSize": [0.35, 0.55, 0.05, 0.05],
     "SubcuEmphysema": [0.35, 0.28, 0.12, 0.25],
 }
+GRADE_ORDER = ["Z", "O", "T", "TH"]
+STAY_PROB = {
+    "Effusion": 0.95,
+    "PneumothoraxSize": 0.78,
+    "SubcuEmphysema": 0.78,
+}
+READING_INTERVAL_HOURS = 1 / 6
+READING_MISSING_PROBABILITY = 0.03
+AIR_MEDIAN_TAIL_QUANTILE = 0.95
+TARGET_JITTER_FRACTION = 0.05
+SEVERITY_DURATION_CORRELATION = 0.3
+FLUID_SEVERITY_POWER = 1.5
+FLUID_SEVERITY_SCALE = 1.21
 
 
 def round_numeric_columns(df):
@@ -25,38 +38,125 @@ def round_numeric_columns(df):
         return df.apply(_round_column)
     return round(df, 3)
 
-#simulating each patient's ideal tube-removal time as a mix: 62% get exactly 24 hours, 
-#and the rest get a randomly drawn longer stay 
-#(mostly a few days, occasionally 180–412 hours)
-#matching the shape of the real clinical data.
-def sample_t_optimal(num_patients):
-    values = np.full(num_patients, 24, dtype=int)
-    exact_count = int(round(num_patients * 0.62))
-    exact_count = min(max(exact_count, 1), num_patients)
-    tail_count = num_patients - exact_count
+def load_real_duration_targets(reference_dir=None):
+    if reference_dir is None:
+        reference_dir = Path(__file__).resolve().parent.parent / "original_patient_statistics"
+    reference_dir = Path(reference_dir)
+    flow = pd.read_csv(
+        reference_dir / "flow_pump_events.tab",
+        sep="\t",
+        dtype={"StudyID": str},
+        parse_dates=["Timestamp"],
+    )
+    ct = pd.read_csv(
+        reference_dir / "ct_removal_time.tab",
+        sep="\t",
+        dtype={"StudyID": str},
+    )
+    duration = (
+        flow.groupby("StudyID")["Timestamp"]
+        .agg(["min", "max"])
+        .assign(DurationHours=lambda rows: (rows["max"] - rows["min"]).dt.total_seconds() / 3600)
+    )
+    targets = duration[["DurationHours"]].join(
+        ct.set_index("StudyID")[["TOptimal"]],
+        how="inner",
+    )
+    targets["TOptimal"] = pd.to_numeric(targets["TOptimal"], errors="raise")
+    targets["DurationGap"] = targets["DurationHours"] - targets["TOptimal"]
+    targets = targets.dropna()
+    if targets.empty or not np.isfinite(targets.to_numpy(dtype=float)).all():
+        raise ValueError(f"No finite matching patient data in {reference_dir}")
+    return targets
 
-    tail_idx = np.random.choice(num_patients, size=tail_count, replace=False)
-    tail = np.random.lognormal(mean=np.log(80), sigma=1.0, size=tail_count)
-    tail = np.clip(np.round(tail), 21, 412).astype(int)
 
-    long_tail_mask = np.random.random(tail_count) < 0.08
-    if np.any(long_tail_mask):
-        tail[long_tail_mask] = np.clip(
-            np.random.uniform(180, 412, size=np.sum(long_tail_mask)).round().astype(int),
-            180,
-            412,
+def load_real_air_median_distribution(reference_dir=None):
+    if reference_dir is None:
+        reference_dir = Path(__file__).resolve().parent.parent / "original_patient_statistics"
+    flow = pd.read_csv(
+        Path(reference_dir) / "flow_pump_events.tab",
+        sep="\t",
+        dtype={"StudyID": str},
+    )
+    medians = flow.groupby("StudyID")["AirLeakFlow"].median().to_numpy(dtype=float)
+    positive = medians[medians > 0]
+    if positive.size < 2:
+        raise ValueError(f"Insufficient positive air-leak patient medians in {reference_dir}")
+
+    threshold = np.quantile(positive, AIR_MEDIAN_TAIL_QUANTILE)
+    body = positive[positive <= threshold]
+    tail = positive[positive > threshold]
+
+    def lognormal_parameters(values):
+        log_values = np.log(values)
+        return float(log_values.mean()), max(float(log_values.std()), 0.1)
+
+    body_parameters = lognormal_parameters(body)
+    tail_parameters = lognormal_parameters(tail) if tail.size >= 2 else body_parameters
+    tail_share = (1 - np.mean(medians <= 0)) * tail.size / positive.size
+    return {
+        "zero_probability": float(np.mean(medians <= 0)),
+        "tail_probability": float(tail_share),
+        "body_parameters": body_parameters,
+        "tail_parameters": tail_parameters,
+    }
+
+
+def sample_air_median_targets(sample_size, distribution):
+    draws = (np.arange(sample_size) + np.random.random(sample_size)) / sample_size
+    np.random.shuffle(draws)
+    targets = np.zeros(sample_size)
+    zero_probability = distribution["zero_probability"]
+    tail_probability = distribution["tail_probability"]
+    body_mask = draws >= zero_probability + tail_probability
+    tail_mask = (draws >= zero_probability) & ~body_mask
+
+    if np.any(body_mask):
+        targets[body_mask] = np.random.lognormal(
+            *distribution["body_parameters"],
+            size=int(body_mask.sum()),
         )
+    if np.any(tail_mask):
+        targets[tail_mask] = np.random.lognormal(
+            *distribution["tail_parameters"],
+            size=int(tail_mask.sum()),
+        )
+    return targets
 
-    values[tail_idx] = tail
-    return np.clip(values, 21, 412)
+
+def resample_patient_targets(targets, sample_size):
+    patient_count = len(targets)
+    if patient_count == 0:
+        raise ValueError("Cannot sample from an empty patient reference")
+    if sample_size <= patient_count:
+        indices = np.random.choice(patient_count, size=sample_size, replace=False)
+    else:
+        # Include every reference patient once, then balance the extra draws.
+        full_samples, remainder = divmod(sample_size, patient_count)
+        indices = np.tile(np.arange(patient_count), full_samples)
+        if remainder:
+            metrics = targets[["DurationHours", "TOptimal", "DurationGap"]].to_numpy(dtype=float)
+            target_means = metrics.mean(axis=0)
+            scales = metrics.std(axis=0)
+            scales[scales == 0] = 1
+            candidates = np.random.choice(
+                patient_count,
+                size=(2048, remainder),
+                replace=True,
+            )
+            candidate_means = metrics[candidates].mean(axis=1)
+            scores = np.square((candidate_means - target_means) / scales).sum(axis=1)
+            indices = np.concatenate([indices, candidates[np.argmin(scores)]])
+    return np.random.permutation(indices)
 
 
-# Create a synthetic patient manifest with surgery timing, duration information,
-# and a direct TOptimal removal-time distribution calibrated to the professor's
-# real sample: 62% removed at ~24h, all others drawn from a long-tail shape.
-def make_manifest(num_patients=None):
+# Create synthetic durations from the real difference between recording end
+# and TOptimal, retaining negative gaps and enforcing a 17-hour minimum stay.
+def make_manifest(num_patients=None, duration_targets=None):
     if num_patients is None:
         num_patients = 100
+    if num_patients < 1:
+        raise ValueError("num_patients must be at least 1")
 
     study_ids = [f"{i:03d}" for i in range(1, num_patients + 1)]
     all_possible_starts = pd.date_range("2026-01-01", "2026-05-28", freq="h")
@@ -64,20 +164,47 @@ def make_manifest(num_patients=None):
     surgery_starts = pd.Series(surgery_starts).reset_index(drop=True)
     surgery_type = np.random.choice(["VATS", "Open"], size=num_patients, p=[0.7, 0.3])
 
-    base_duration = np.random.lognormal(mean=np.log(38), sigma=0.62, size=num_patients)
-    duration_hours = np.clip(base_duration, 16, 220)
-    long_stay_count = min(max(1, round(num_patients * 0.07)), num_patients)
-    long_stay_idx = np.random.choice(num_patients, size=long_stay_count, replace=False)
-    duration_hours[long_stay_idx] = np.random.uniform(220, 420, size=long_stay_count)
-
-    t_optimal = sample_t_optimal(num_patients)
-    duration_hours = duration_hours.astype(int)
-    # A patient's monitoring window has to be at least long enough to reach
-    # their own target removal time (plus a short follow-up buffer) -- so
-    # stretch duration_hours up to fit TOptimal instead of truncating
-    # TOptimal down to fit duration_hours. Capping TOptimal here was clipping
-    # away most of the long tail before it ever reached the removal logic.
-    duration_hours = np.maximum(duration_hours, t_optimal + 24)
+    if duration_targets is None:
+        duration_targets = load_real_duration_targets()
+    if duration_targets.empty:
+        raise ValueError("duration_targets must contain at least one patient")
+    sampled = duration_targets.iloc[resample_patient_targets(duration_targets, num_patients)]
+    t_jitter = np.random.normal(
+        0,
+        max(duration_targets["TOptimal"].std() * TARGET_JITTER_FRACTION, 0.1),
+        size=num_patients,
+    )
+    gap_jitter = np.random.normal(
+        0,
+        max(duration_targets["DurationGap"].std() * TARGET_JITTER_FRACTION, 0.1),
+        size=num_patients,
+    )
+    t_jitter -= t_jitter.mean()
+    gap_jitter -= gap_jitter.mean()
+    t_optimal = np.maximum(
+        0,
+        np.rint(sampled["TOptimal"].to_numpy(dtype=float) + t_jitter),
+    ).astype(int)
+    sampled_gaps = sampled["DurationGap"].to_numpy(dtype=float) + gap_jitter
+    observed_duration = np.maximum(17.0, t_optimal + sampled_gaps)
+    duration_hours = observed_duration + READING_INTERVAL_HOURS
+    air_distribution = load_real_air_median_distribution()
+    air_median_targets = sample_air_median_targets(num_patients, air_distribution)
+    duration_ranks = pd.Series(observed_duration).rank(method="first").to_numpy(dtype=float)
+    duration_scores = duration_ranks - duration_ranks.mean()
+    duration_scores /= max(duration_scores.std(), 1.0)
+    severity_scores = (
+        SEVERITY_DURATION_CORRELATION * duration_scores
+        + np.sqrt(1 - SEVERITY_DURATION_CORRELATION**2)
+        * np.random.normal(size=num_patients)
+    )
+    air_median_targets = np.sort(air_median_targets)[np.argsort(severity_scores)]
+    severity_factors = (
+        1 + np.log1p(air_median_targets / 10)
+    ) ** FLUID_SEVERITY_POWER
+    # Normalize for the extra exposure and cumulative fluid in longer stays.
+    severity_factors /= np.average(severity_factors, weights=duration_hours**2)
+    severity_factors *= FLUID_SEVERITY_SCALE
 
     return pd.DataFrame({
         "StudyID": study_ids,
@@ -85,40 +212,104 @@ def make_manifest(num_patients=None):
         "DurationHours": duration_hours,
         "SurgeryType": surgery_type,
         "TOptimal": t_optimal,
+        "AirLeakMedianTarget": air_median_targets,
+        "SeverityFactor": severity_factors,
     })
 
 
-# Generate chest X-ray events over the course of each patient's recovery window.
-def generate_cxr(manifest_data):
+# Generate daily chest X-ray events with persistent grades.
+def next_grade(current, stay_prob, grade_probabilities):
+    probabilities = np.asarray(grade_probabilities, dtype=float)
+    index = GRADE_ORDER.index(current)
+    neighbor_indices = [
+        neighbor
+        for neighbor in (index - 1, index + 1)
+        if 0 <= neighbor < len(GRADE_ORDER)
+    ]
+    # Keep the initial grade mix stationary while matching aggregate persistence.
+    edge_total = sum(
+        min(probabilities[position], probabilities[position + 1])
+        for position in range(len(probabilities) - 1)
+    )
+    transition_scale = (1 - stay_prob) / (2 * edge_total)
+    transition_probabilities = [
+        transition_scale * min(probabilities[index], probabilities[neighbor]) / probabilities[index]
+        for neighbor in neighbor_indices
+    ]
+    move_probability = sum(transition_probabilities)
+    if np.random.random() >= move_probability:
+        return current
+    selected = np.random.choice(
+        len(neighbor_indices),
+        p=np.asarray(transition_probabilities) / move_probability,
+    )
+    return GRADE_ORDER[neighbor_indices[selected]]
+
+
+def cxr_times(flow_start, end):
+    current = flow_start - pd.Timedelta(hours=np.random.normal(4.4, 1.0))
+    times = [current]
+    while True:
+        if np.random.random() < 0.2:
+            next_time = current + pd.Timedelta(hours=np.random.uniform(40, 110))
+        else:
+            late_film = np.random.random() < 0.3
+            offset = pd.Timedelta(hours=4.5) + (
+                pd.Timedelta(hours=np.random.uniform(3, 6))
+                if late_film
+                else pd.Timedelta(minutes=np.random.uniform(0, 40))
+            )
+            next_time = current.normalize() + offset
+            if next_time - current < pd.Timedelta(hours=8):
+                next_time += pd.Timedelta(days=1)
+        if next_time > end:
+            break
+        times.append(next_time)
+        current = next_time
+        if np.random.random() < 0.12:
+            extra_film = current + pd.Timedelta(hours=np.random.uniform(0.4, 8))
+            if extra_film < end:
+                times.append(extra_film)
+    return sorted({event_time.round("min") for event_time in times})
+
+
+def generate_cxr(manifest_data, coverage=1.0):
+    if not 0 <= coverage <= 1:
+        raise ValueError("coverage must be between 0 and 1")
     all_cxr = []
 
     for _, row in manifest_data.iterrows():
+        if np.random.random() > coverage:
+            continue
         studyid = row["StudyID"]
         start = row["SurgeryStart"]
-        duration_hrs = row["DurationHours"]
-
-        current = start + pd.Timedelta(hours=4)
-        end = start + pd.Timedelta(hours=duration_hrs)
-        times = []
-
-        while current < end:
-            times.append(current.round("10s"))
-            gap_hours = np.random.uniform(12, 168)
-            current = current + pd.Timedelta(hours=gap_hours)
+        end = start + pd.Timedelta(
+            hours=max(row["DurationHours"] - READING_INTERVAL_HOURS, 0)
+        )
 
         rows = []
-        for t in times:
+        grades = {
+            name: np.random.choice(GRADE_ORDER, p=GRADE_PROBS[name])
+            for name in STAY_PROB
+        }
+        for event_time in cxr_times(start, end):
             rows.append({
                 "StudyID": studyid,
-                "EventDate": t,
-                "Effusion": np.random.choice(GRADES, p=GRADE_PROBS["Effusion"]),
-                "PneumothoraxSize": np.random.choice(GRADES, p=GRADE_PROBS["PneumothoraxSize"]),
-                "SubcuEmphysema": np.random.choice(GRADES, p=GRADE_PROBS["SubcuEmphysema"]),
+                "EventDate": event_time,
+                **grades,
             })
+            grades = {
+                name: next_grade(grade, STAY_PROB[name], GRADE_PROBS[name])
+                for name, grade in grades.items()
+            }
 
-        all_cxr.append(pd.DataFrame(rows))
+        if rows:
+            all_cxr.extend(rows)
 
-    cxr = pd.concat(all_cxr, ignore_index=True)
+    cxr = pd.DataFrame(
+        all_cxr,
+        columns=["StudyID", "EventDate", "Effusion", "PneumothoraxSize", "SubcuEmphysema"],
+    )
     cxr = cxr.sort_values(by=["StudyID", "EventDate"])
     cxr["EventDate"] = cxr["EventDate"].dt.strftime("%Y-%m-%d %H:%M")
     return cxr
@@ -131,15 +322,14 @@ def generate_synthetic_data(num_patients=None):
     return manifest_data, cxr_data
 
 
-# Build the timestamp grid for a patient's chest tube monitoring period.
-# Use an exclusive end so a 24-hour stay produces 144 ten-minute observations
-# rather than the off-by-one 145-point series from an inclusive boundary.
+# Build the timestamp grid using an exclusive end. The manifest includes one
+# extra reading interval so the observed first-to-last span matches the target.
 def make_timestamps(start, duration_hours):
     end = start + pd.Timedelta(hours=duration_hours)
     return pd.date_range(start=start, end=end - pd.Timedelta(minutes=10), freq="10min")
 
 
-def sample_segment_rates(n):
+def sample_segment_rates(n, air_median_target=None, severity_factor=1.0):
     air_base = np.zeros(n)
     fluid_base = np.zeros(n)
     readings_per_hour = 6
@@ -148,10 +338,14 @@ def sample_segment_rates(n):
     # Use mixture of lognormals to create the full range
     patient_type = np.random.choice(
         ['very_low', 'low', 'moderate', 'high', 'very_high'],
-        p=[0.15, 0.25, 0.30, 0.20, 0.10]  # Calibrated to original distribution
+        p=[0.15, 0.15, 0.50, 0.15, 0.05]
     )
     is_minimal_output = np.random.random() < 0.10
-    very_low_sparse_mode = patient_type == 'very_low' and np.random.random() < 0.40
+    very_low_sparse_mode = (
+        air_median_target is None
+        and patient_type == "very_low"
+        and np.random.random() < 0.40
+    )
 
     # Set baseline parameters based on patient type
     if patient_type == 'very_low':
@@ -165,17 +359,17 @@ def sample_segment_rates(n):
         clip_min = 2
         clip_max = 120
     elif patient_type == 'moderate':
-        mean_log = np.log(250)
+        mean_log = np.log(300)
         sigma_log = 0.6
         clip_min = 30
         clip_max = 600
     elif patient_type == 'high':
-        mean_log = np.log(750)
+        mean_log = np.log(650)
         sigma_log = 0.5
         clip_min = 200
         clip_max = 1500
     else:  # very_high
-        mean_log = np.log(1500)
+        mean_log = np.log(1200)
         sigma_log = 0.5
         clip_min = 500
         clip_max = 3500
@@ -193,20 +387,19 @@ def sample_segment_rates(n):
         initial_air = np.random.lognormal(mean=mean_log, sigma=sigma_log)
         initial_air = np.clip(initial_air, clip_min, clip_max)
 
-        pattern = np.random.choice(
-            ["declining", "stable", "rising"],
-            p=[0.50, 0.30, 0.20]
-        )
+        initial_air *= np.random.lognormal(mean=np.log(0.55), sigma=0.2)
+        pattern = np.random.choice(["declining", "stable", "rising"], p=[0.75, 0.20, 0.05])
 
         if pattern == "declining":
-            final_ratio = np.random.uniform(0.03, 0.35)
+            final_ratio = np.random.uniform(0.0001, 0.04)
         elif pattern == "rising":
-            final_ratio = np.random.uniform(1.5, 3.0)
+            final_ratio = np.random.uniform(1.1, 1.8)
         else:
-            final_ratio = np.random.uniform(0.65, 1.25)
+            final_ratio = np.random.uniform(0.4, 0.8)
 
         progress = np.linspace(0, 1, n)
-        trend = initial_air * np.exp(np.log(final_ratio) * progress)
+        trend = initial_air * np.exp(np.log(final_ratio) * progress ** 1.3)
+        trend += np.sin(np.pi * progress) * np.random.uniform(75, 97)
 
         # Add occasional plateau/reversal segments so the trend isn't a clean,
         # deterministic exponential curve -- real patients wander, plateau, and
@@ -229,6 +422,16 @@ def sample_segment_rates(n):
 
         air_base[:] = np.clip(trend, 0, 3500)
 
+    if air_median_target is not None:
+        if air_median_target <= 0:
+            air_base.fill(0)
+        else:
+            base_median = np.median(air_base)
+            if base_median <= 0:
+                raise ValueError("Positive air-leak targets require a positive baseline")
+            air_base *= air_median_target / base_median
+            np.clip(air_base, 0, 6000, out=air_base)
+
     # Fluid output keeps its original recovery pattern.
     i = 0
     while i < n:
@@ -236,38 +439,39 @@ def sample_segment_rates(n):
             i + np.random.randint(readings_per_hour, 2 * readings_per_hour + 1),
             n
         )
-        progress_i = i / n
+        elapsed_hours = i / readings_per_hour
 
         if is_minimal_output:
             fluid_base[i:seg_end] = np.random.uniform(0.0, 0.05)
-        elif progress_i < 0.10:
-            fluid_base[i:seg_end] = np.random.uniform(0.7, 3.6)
-        elif progress_i < 0.35:
-            fluid_base[i:seg_end] = np.random.uniform(0.35, 1.8)
+        elif elapsed_hours < 2:
+            fluid_base[i:seg_end] = np.random.uniform(4.0, 11.0)
+        elif elapsed_hours < 8:
+            fluid_base[i:seg_end] = np.random.uniform(0.8, 2.5)
         else:
-            fluid_base[i:seg_end] = np.random.uniform(0.1, 0.9)
+            fluid_base[i:seg_end] = np.random.uniform(0.85, 1.4)
 
         i = seg_end
 
+    if not is_minimal_output:
+        progress = np.linspace(0, 1, n)
+        late_rise = np.clip((progress - 0.8) / 0.2, 0, 1)
+        fluid_base += late_rise * np.random.uniform(1.5, 2.5)
+
+    fluid_base *= severity_factor
     return air_base, fluid_base
 
-# Convert the air leak baseline into realistic measured values with occasional spikes.
 
+# Convert the air-leak baseline into readings with restrained noise and sparse spikes.
 def make_air_leak(air_base):
     n = len(air_base)
 
-    # Remove positive-only bias - allow symmetric noise around baseline
-    air_leak = air_base * np.random.normal(1.0, 0.14, size=n)
-    # Allow small negative deviations but keep values >= 0
-    air_leak += np.random.normal(0, air_base * 0.05 + 3.0, size=n)
-    
-    # Clip at 0 to prevent negatives, but don't bias upward
+    noise_scale = np.maximum(0.1, air_base * 0.12)
+    air_leak = air_base + np.random.normal(0, noise_scale, size=n)
     air_leak = np.clip(air_leak, 0, 6000)
 
-    # Spike mechanism (keep the improved version)
     spike_mask = np.zeros(n, dtype=bool)
     if n >= 60:
-        num_spikes = np.random.randint(0, 10)
+        num_spikes = np.random.randint(0, 5)
         min_gap = np.random.randint(20, 100)
         possible = np.arange(6, n - 6)
         np.random.shuffle(possible)
@@ -280,8 +484,7 @@ def make_air_leak(air_base):
         spike_mask[spike_indices] = True
 
     if np.any(spike_mask):
-        # Make spike magnitude proportional to patient's current flow
-        spike_multiplier = np.random.uniform(1.8, 3.2, size=spike_mask.sum())
+        spike_multiplier = np.random.uniform(1.5, 2.4, size=spike_mask.sum())
         air_leak[spike_mask] *= spike_multiplier
 
     return np.clip(np.round(air_leak, 3), 0, 6000)
@@ -299,12 +502,16 @@ def make_air_leak(air_base):
 # cumulative total is still small) down to 0 far more often than the real
 # data shows.
 def make_fluid_output(fluid_base):
+    initial_volume = np.random.lognormal(
+        mean=np.log(12.8) - 1.15**2 / 2,
+        sigma=1.15,
+    )
     if np.all(fluid_base <= 0.05):
-        return np.zeros_like(fluid_base, dtype=float)
+        return np.full_like(fluid_base, initial_volume, dtype=float)
 
     # Add patient-specific scaling factor to create more variability
     # Some patients produce much more fluid than others
-    patient_scaling = np.random.lognormal(mean=np.log(1.0), sigma=0.4)
+    patient_scaling = np.random.lognormal(mean=-0.4**2 / 2, sigma=0.4)
     # Clip to reasonable range - some low, some high
     patient_scaling = np.clip(patient_scaling, 0.2, 3.0)
     
@@ -314,10 +521,21 @@ def make_fluid_output(fluid_base):
     # Apply patient scaling to create population variability
     incremental_flow = incremental_flow * patient_scaling
     
-    cumulative_flow = np.cumsum(incremental_flow)
+    cumulative_flow = initial_volume + np.cumsum(incremental_flow)
+
+    measurement_sigma = np.random.lognormal(
+        np.log(0.65) - 0.5 * 0.8**2,
+        0.8,
+    )
+    measurement_noise = np.random.normal(0, measurement_sigma, size=len(cumulative_flow))
+    if len(measurement_noise) > 1:
+        measurement_noise[1:] -= measurement_noise[1:].mean()
+    measurement_noise[0] = 0
+    cumulative_flow += measurement_noise
 
     # Dip mechanism (keep the existing improved version)
-    dip_mask = np.random.random(cumulative_flow.shape) < 0.015
+    dip_probability = np.random.beta(1.5, 98.5)
+    dip_mask = np.random.random(cumulative_flow.shape) < dip_probability
     if np.any(dip_mask):
         dip_idx = np.flatnonzero(dip_mask)
         for idx in dip_idx:
@@ -330,51 +548,33 @@ def make_fluid_output(fluid_base):
     return np.clip(np.round(cumulative_flow, 0), 0, 5000)
 
 
-# Simulate pleural pressure with mild drift and random measurement noise.
-# Simulate pleural pressure with patient-specific baseline, time-varying
-# changes, and realistic short-term measurement noise.
 def make_pressure(n):
-    # Most patients have lower pressure, while a smaller group has
-    # substantially higher pressure.
-    if np.random.random() < 0.20:
-        baseline = np.random.uniform(2.0, 3.8)
-    else:
-        baseline = np.random.lognormal(mean=np.log(0.75), sigma=0.65)
+    baseline = np.random.normal(1.12, 0.4)
+    pressure = np.full(n, baseline, dtype=float)
 
-    baseline = np.clip(baseline, 0.15, 4.0)
+    if n > 1:
+        for _ in range(np.random.randint(1, 3)):
+            change_start = np.random.randint(1, n)
+            pressure[change_start:] += np.random.normal(0, 0.35)
 
-    progress = np.linspace(0, 1, n)
+        noise_sigma = np.random.lognormal(np.log(0.083) - 0.5 * 0.4**2, 0.4)
+        pressure += np.random.normal(0, noise_sigma, size=n)
 
-    # Gradual patient-level trend over the monitoring period.
-    final_change = np.random.uniform(-0.7, 0.7)
-    trend = final_change * progress
+        for _ in range(np.random.poisson(0.6)):
+            spike_start = np.random.randint(0, n)
+            spike_length = np.random.randint(1, min(4, n - spike_start) + 1)
+            direction = 1 if np.random.random() < 0.8 else -1
+            pressure[spike_start:spike_start + spike_length] += (
+                direction * np.random.uniform(0.4, 1.0)
+            )
 
-    # Add several broad changes over time so pressure does not stay flat.
-    pressure = baseline + trend
+        if np.random.random() < 0.4:
+            late_start = np.random.randint(max(1, int(n * 0.6)), n)
+            pressure[late_start:] += np.random.uniform(0.55, 1.1)
 
-    num_changes = np.random.randint(2, 6)
+        pressure += baseline - pressure.mean()
 
-    for _ in range(num_changes):
-        change_start = np.random.randint(0, max(n - 20, 1))
-        change_len = np.random.randint(10, max(11, min(60, n - change_start) + 1))
-        change_amount = np.random.uniform(-0.5, 0.5)
-
-        end = min(change_start + change_len, n)
-        local_progress = np.linspace(0, 1, end - change_start)
-
-        pressure[change_start:end] += change_amount * local_progress
-
-    # Correlated noise gives small consecutive movements instead of
-    # completely independent jumps at every reading.
-    smooth_noise = np.cumsum(np.random.normal(0, 0.015, size=n))
-    smooth_noise = smooth_noise - smooth_noise.mean()
-
-    pressure += smooth_noise
-
-    # Short-term measurement noise.
-    pressure += np.random.normal(0, 0.06, size=n)
-
-    return np.clip(np.round(pressure, 3), -0.5, 5.5)
+    return np.clip(np.round(pressure, 3), 0.5, 5.5)
 
 
 # Produce one patient's full chest tube flow time series from the study metadata.
@@ -384,9 +584,16 @@ def generate_flow(row):
     duration = row["DurationHours"]
 
     timestamps = make_timestamps(start, duration)
+    if len(timestamps) > 2:
+        retained = np.random.random(len(timestamps) - 2) >= READING_MISSING_PROBABILITY
+        timestamps = timestamps[np.r_[True, retained, True]]
     n = len(timestamps)
 
-    air_base, fluid_base = sample_segment_rates(n)
+    air_base, fluid_base = sample_segment_rates(
+        n,
+        air_median_target=row.get("AirLeakMedianTarget"),
+        severity_factor=row.get("SeverityFactor", 1.0),
+    )
     air_leak = make_air_leak(air_base)
     fluid_output = make_fluid_output(fluid_base)
     pleural_pressure = make_pressure(n)
@@ -603,8 +810,14 @@ def save_flow_table(flow, filename="flow_pump_events.tab"):
 
 
 # Export the full set of study tables and summary files to a target directory.
-def export_csv_outputs(num_patients=None, output_dir=None):
-    output_path = Path(output_dir) if output_dir else Path(__file__).resolve().parent
+def export_csv_outputs(num_patients=None, output_dir=None, seed=DEFAULT_SEED):
+    if seed is not None:
+        np.random.seed(seed)
+    output_path = (
+        Path(output_dir)
+        if output_dir
+        else Path(__file__).resolve().parent / "_scratch"
+    )
     removal_path = output_path / "removal"
     removal_path.mkdir(parents=True, exist_ok=True)
 
@@ -669,17 +882,17 @@ def export_csv_outputs(num_patients=None, output_dir=None):
 
 
 # Run the full export workflow for the synthetic chest tube dataset.
-# Normal runs are stochastic and use fresh randomness unless a seed is supplied
-# explicitly, e.g. `main(seed=20240601)` for reproducible output.
-def main(num_patients=None, seed=None):
-    if seed is not None:
-        np.random.seed(seed)
-    export_csv_outputs(num_patients=num_patients)
-    if seed is None:
-        print("doneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee")
-    else:
-        print(f"done (seed={seed})")
+def main(num_patients=None, seed=DEFAULT_SEED, output_dir=None):
+    export_csv_outputs(num_patients=num_patients, output_dir=output_dir, seed=seed)
+    print(f"done (seed={seed})" if seed is not None else "done (unseeded)")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Generate synthetic chest tube data.")
+    parser.add_argument("--patients", type=int, default=None)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--output-dir", type=Path, default=None)
+    args = parser.parse_args()
+    main(num_patients=args.patients, seed=args.seed, output_dir=args.output_dir)
