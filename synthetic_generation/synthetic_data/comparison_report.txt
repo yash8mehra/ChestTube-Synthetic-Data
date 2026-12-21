@@ -1,0 +1,351 @@
+RAW-TABLE COMPARISON
+====================
+Real patients: 79; synthetic patients: 100
+Bootstrap resamples: 500; seed: 20240601
+
+HOW TO READ THIS
+Synthetic patients borrow duration, TOptimal and air-resolution time from 78 real patients, with jitter. Those rows match by construction, and every quantity below was tuned on the same real patients. This is a similarity check, not independent validation.
+
+SCALE AND SHAPE PANEL
+Real ranges are 95% patient-bootstrap intervals.
+                                                      real  real_95_low  real_95_high  synthetic  inside
+metric                                                                                                  
+Fluid per-patient mean                             273.796      198.297       360.667    268.271    True
+Fluid per-patient max                              503.038      370.901       647.322    502.580    True
+Fluid step SD                                        2.633        2.032         3.302      2.173    True
+Fluid negative steps, share                          0.017        0.012         0.022      0.015    True
+Fluid zero steps, share                              0.479        0.424         0.541      0.494    True
+Fluid readings in flat runs of 1 h or more, share    0.327        0.267         0.394      0.308    True
+Fluid increment lag-1 autocorrelation                0.617        0.535         0.690      0.658    True
+Patients starting fluid at 0, share                  0.671        0.570         0.772      0.680    True
+Air first reading                                  148.378       84.393       219.922    162.122    True
+Air per-patient max                                466.058      241.724       706.848    448.227    True
+Air step SD                                         30.981       17.555        45.439     31.144    True
+Air lag-1 autocorrelation                            0.591        0.529         0.651      0.633    True
+Patients with max air leak below 5, share            0.127        0.063         0.215      0.140    True
+Quiet-patient air readings above 50, share           0.022        0.007         0.038      0.021    True
+Pressure per-patient min                             0.746        0.657         0.832      0.706    True
+Pressure per-patient mean                            1.166        1.078         1.263      1.178    True
+Pressure per-patient max                             1.947        1.802         2.110      2.098    True
+Pressure step SD                                     0.136        0.126         0.146      0.140    True
+Pressure lag-1 autocorrelation                       0.667        0.620         0.715      0.719   False
+Missing readings, share                              0.023        0.002         0.054      0.010    True
+Air per-patient max, median                         59.730       37.790        94.240     94.350   False
+Air peak location, median fraction of trace          0.110        0.052         0.240      0.125    True
+Pressure readings above 4, share                     0.017        0.000         0.042      0.005    True
+Inside the real range: 21 of 23
+
+EXTREMES
+Real:
+                          min      max
+AirLeakFlow              0.00  5515.89
+LOWESSFluidOutput        0.00  3456.00
+MeasuredPleuralPressure -0.11     4.91
+Synthetic:
+                          min      max
+AirLeakFlow              0.00  5966.91
+LOWESSFluidOutput        0.00  3618.00
+MeasuredPleuralPressure -0.27     4.85
+
+FIRST AIR-CRITERION TIME BY WHOLE COHORT
+Shares include patients who never met the criterion; stay medians use the same time bins.
+Real:
+           share  median_stay_hours
+<12h       0.544               25.0
+12-24h     0.190               45.2
+24-48h     0.051               69.5
+48-100h    0.101               91.2
+>100h      0.000                NaN
+never met  0.114                NaN
+Synthetic:
+           share  median_stay_hours
+<12h        0.53               25.7
+12-24h      0.23               45.5
+24-48h      0.07               65.8
+48-100h     0.07               94.8
+>100h       0.00                NaN
+never met   0.10                NaN
+
+TOPTIMAL
+                                                       real                         synthetic
+stored values present                              78 of 78                        100 of 100
+exactly 24 h, share                                   0.615                             0.640
+24 h or less, share                                   0.718                             0.740
+quantiles 10/25/50/75/90%  23.7 / 24.0 / 24.0 / 37.5 / 75.7  23.9 / 24.0 / 24.0 / 34.2 / 65.5
+Share of patients who never meet the criteria inside the recording:
+                real  synthetic
+full rule      0.139       0.13
+without fluid  0.114       0.13
+without CXR    0.139       0.10
+air only       0.114       0.10
+Rule recomputed from the signals vs stored TOptimal, for patients who meet it inside the recording:
+real 48 of 69 (average over 20 sets of random weights; agreement ranges from 46 to 50), synthetic 87 of 87
+Synthetic weights (kg): {'count': 100.0, 'mean': 79.3, 'std': 16.1, 'min': 44.0, '25%': 69.22, '50%': 77.8, '75%': 87.93, 'max': 141.6}
+
+HELD-OUT TEST
+The generator is rebuilt from three quarters of the real patients and compared with the rest,
+12 times. The second row compares real patients with real patients, the best score possible.
+X-rays are left out, and the generator's fixed settings were chosen using all real patients.
+                                 close   fair    off  KS distance
+Held-out patients compared with                                  
+Synthetic patients               0.734  0.216  0.050        0.230
+Other real patients              0.773  0.192  0.035        0.213
+
+EVERY PER-PATIENT STATISTIC
+close: the average is inside the real 95% range and the spread across patients is not
+detectably different (KS permutation p >= 0.05). fair: one of the two. off: neither.
+With this many rows, a few would miss by chance even for a second real cohort.
+verdict                close  fair  off
+group                                  
+Stay                       4     2    0
+Air leak                  24     0    1
+Fluid                     16     2    0
+Pressure                  12     3    0
+Links between signals      2     1    0
+Air-leak drop              5     1    0
+X-ray                     12     0    0
+
+Stay
+                                   real_mean  real_95_low  real_95_high  synthetic_mean  real_median  synthetic_median  real_sd  synthetic_sd     KS  KS_pvalue verdict
+statistic                                                                                                                                                              
+Recording length, h                   56.019       45.499        67.907          56.815       44.433            44.667   50.742        53.272  0.066      0.983   close
+Readings                             326.937      264.354       391.116         334.670      267.000           268.000  297.757       312.765  0.051      0.998   close
+Missing readings, share                0.023        0.002         0.057           0.010        0.000             0.004    0.127         0.062  0.299      0.002    fair
+TOptimal, h                           46.026       35.252        61.534          45.934       24.000            24.000   61.295        66.961  0.054      0.888   close
+First time air leak is settled, h     17.816       13.759        22.287          16.350        8.017             8.000   18.862        15.270  0.267      0.003    fair
+Air leak never settles, share          0.114        0.051         0.190           0.100        0.000             0.000    0.320         0.302  0.014      0.812   close
+
+Air leak
+                                             real_mean  real_95_low  real_95_high  synthetic_mean  real_median  synthetic_median   real_sd  synthetic_sd     KS  KS_pvalue verdict
+statistic                                                                                                                                                                         
+First reading                                  148.378       84.191       216.254         162.122       17.460            37.560   302.890       450.975  0.148      0.245   close
+Minimum                                         20.427        0.648        48.848          43.149        0.000             0.000   119.852       214.641  0.091      0.280   close
+10th percentile                                 79.535        7.614       172.520          70.202        0.000             0.000   400.781       350.883  0.087      0.589   close
+25th percentile                                100.086       13.585       226.587          84.537        0.165             0.104   485.139       414.141  0.133      0.305   close
+Median                                         136.475       24.268       281.495         104.203        0.960             1.010   612.834       488.743  0.110      0.576   close
+75th percentile                                161.048       46.955       293.211         129.344        4.010             3.116   652.578       576.984  0.138      0.327   close
+90th percentile                                195.516       76.163       370.995         164.118       10.877            11.930   711.253       669.818  0.103      0.669   close
+Mean                                           136.470       35.712       278.343         112.505        4.867             6.150   564.534       498.510  0.108      0.611   close
+Maximum                                        466.058      248.716       701.171         448.227       59.730            94.350  1081.403      1154.126  0.114      0.545   close
+Standard deviation                              59.248       29.076       103.686          51.333        7.789            12.315   159.753       134.495  0.127      0.448   close
+Zero readings, share                             0.232        0.179         0.285           0.239        0.147             0.210     0.247         0.236  0.140      0.296   close
+Longest run of zeros, h                          2.297        1.594         3.104           2.340        1.333             2.083     3.365         2.563  0.145      0.219   close
+Readings above 30, share                         0.176        0.111         0.248           0.128        0.010             0.028     0.295         0.244  0.135      0.309   close
+Readings above 100, share                        0.106        0.053         0.165           0.073        0.000             0.000     0.265         0.226  0.107      0.419   close
+Crossings of 30 per 24 h                         3.750        2.450         5.020           4.295        1.050             1.460     5.875         6.139  0.086      0.768   close
+Median in first third                          110.618       30.713       213.198         111.025        1.740             2.510   446.013       494.200  0.121      0.500   close
+Median in last third                           145.682       33.971       303.216         100.144        0.290             0.735   657.017       471.796  0.156      0.204   close
+Mean after settling                              4.189        2.611         6.192           5.938        0.905             2.023     7.890         8.284  0.184      0.127   close
+Readings above 30 after settling, share          0.021        0.010         0.036           0.023        0.000             0.000     0.059         0.063  0.051      0.950   close
+Position of the peak, fraction of recording      0.265        0.195         0.338           0.258        0.110             0.125     0.310         0.301  0.116      0.514   close
+Step standard deviation                         30.981       17.832        50.163          31.144        5.763             8.833    67.196        78.228  0.150      0.243   close
+Typical step, mean absolute                     13.331        6.547        22.118          14.320        2.515             3.145    33.881        45.278  0.093      0.797   close
+Autocorrelation, 10 min                          0.591        0.524         0.659           0.633        0.644             0.657     0.298         0.264  0.138      0.329   close
+Autocorrelation, 1 h                             0.347        0.278         0.422           0.356        0.344             0.282     0.319         0.306  0.102      0.731   close
+Autocorrelation, 6 h                             0.179        0.123         0.235           0.107        0.093             0.030     0.249         0.252  0.206      0.037     off
+
+Fluid
+                                             real_mean  real_95_low  real_95_high  synthetic_mean  real_median  synthetic_median  real_sd  synthetic_sd     KS  KS_pvalue verdict
+statistic                                                                                                                                                                        
+First reading                                   20.785       13.454        28.330          19.370        0.000             0.000   35.177        33.958  0.076      0.628   close
+Starts at 0, share                               0.671        0.570         0.766           0.680        1.000             1.000    0.473         0.469  0.009      1.000   close
+Median                                         285.411      210.253       385.884         275.230      123.000           137.500  406.649       401.369  0.130      0.409   close
+Mean                                           273.796      201.570       360.232         268.271      117.106           141.074  366.440       376.686  0.105      0.633   close
+Maximum                                        503.038      387.341       651.303         502.580      228.000           221.500  628.273       658.317  0.111      0.599   close
+Output per 24 h                                169.985      144.969       195.767         165.858      152.195           139.346  121.385       118.731  0.112      0.587   close
+Output in first 24 h                           178.367      148.182       211.641         160.120      130.000           107.500  159.505       156.088  0.092      0.804   close
+Share of output in first half                    0.545        0.483         0.597           0.518        0.557             0.511    0.257         0.241  0.159      0.234   close
+Unchanged steps, share                           0.479        0.424         0.534           0.494        0.509             0.454    0.281         0.228  0.171      0.144   close
+Falling steps, share                             0.017        0.012         0.022           0.015        0.008             0.007    0.022         0.019  0.071      0.922   close
+Steps above 10, share                            0.015        0.010         0.020           0.012        0.000             0.004    0.023         0.018  0.138      0.218   close
+Readings in flat runs of 1 h or more, share      0.327        0.265         0.390           0.308        0.221             0.243    0.287         0.266  0.073      0.943   close
+Longest flat run, h                              7.435        5.677         9.443           5.507        3.500             4.167    8.794         5.049  0.172      0.108    fair
+Largest single rise                             15.962       11.664        21.254          18.990       10.000            11.000   21.574        20.275  0.147      0.193   close
+Largest single fall                              6.481        2.886        11.197           3.790        1.000             1.000   20.216         5.643  0.119      0.236   close
+Step standard deviation                          2.633        2.033         3.329           2.173        1.876             1.770    2.932         1.612  0.156      0.218   close
+Step autocorrelation, 10 min                     0.617        0.543         0.681           0.658        0.734             0.704    0.327         0.225  0.132      0.433   close
+Step autocorrelation, 1 h                        0.258        0.196         0.332           0.231        0.128             0.171    0.322         0.201  0.291      0.001    fair
+
+Pressure
+                         real_mean  real_95_low  real_95_high  synthetic_mean  real_median  synthetic_median  real_sd  synthetic_sd     KS  KS_pvalue verdict
+statistic                                                                                                                                                    
+First reading                1.135        1.019         1.298           1.070        1.040             1.020    0.609         0.499  0.116      0.500   close
+Minimum                      0.746        0.667         0.827           0.706        0.800             0.760    0.385         0.423  0.191      0.048    fair
+10th percentile              0.896        0.831         0.976           0.874        0.890             0.880    0.340         0.414  0.096      0.716   close
+Median                       1.148        1.046         1.260           1.120        1.060             1.040    0.494         0.417  0.072      0.943   close
+Mean                         1.166        1.082         1.257           1.178        1.067             1.081    0.406         0.410  0.115      0.554   close
+90th percentile              1.496        1.367         1.672           1.583        1.364             1.383    0.661         0.696  0.129      0.395   close
+Maximum                      1.947        1.802         2.113           2.098        1.700             1.885    0.747         0.900  0.144      0.281   close
+Standard deviation           0.250        0.203         0.322           0.284        0.179             0.208    0.252         0.262  0.148      0.259   close
+Skewness                     0.886        0.693         1.102           0.699        0.819             0.646    0.976         0.592  0.180      0.101   close
+Readings above 4, share      0.005        0.000         0.013           0.003        0.000             0.000    0.032         0.017  0.025      0.743   close
+Unchanged steps, share       0.088        0.067         0.115           0.095        0.059             0.074    0.100         0.066  0.213      0.036    fair
+Step standard deviation      0.136        0.125         0.146           0.140        0.137             0.142    0.047         0.054  0.093      0.801   close
+Autocorrelation, 10 min      0.667        0.620         0.713           0.719        0.662             0.725    0.215         0.186  0.190      0.058    fair
+Autocorrelation, 1 h         0.394        0.332         0.458           0.428        0.305             0.422    0.279         0.301  0.161      0.195   close
+Autocorrelation, 6 h         0.151        0.085         0.218           0.195        0.082             0.178    0.308         0.280  0.192      0.078   close
+
+Links between signals
+                       real_mean  real_95_low  real_95_high  synthetic_mean  real_median  synthetic_median  real_sd  synthetic_sd     KS  KS_pvalue verdict
+statistic                                                                                                                                                  
+Air leak and fluid        -0.216       -0.290        -0.141          -0.245       -0.253            -0.294    0.344         0.256  0.137      0.363   close
+Air leak and pressure     -0.004       -0.093         0.087          -0.072       -0.079            -0.098    0.411         0.208  0.290      0.002    fair
+Fluid and pressure         0.109        0.014         0.200           0.152        0.071             0.222    0.404         0.423  0.156      0.225   close
+
+Air-leak drop
+                                    real_mean  real_95_low  real_95_high  synthetic_mean  real_median  synthetic_median  real_sd  synthetic_sd     KS  KS_pvalue verdict
+statistic                                                                                                                                                               
+Median in the 3 h before               31.334       18.960        46.566          21.319       18.850            18.710   38.935        14.147  0.131      0.880   close
+Median in the 1st hour after            9.947        7.357        12.694           9.931        7.490             7.855    7.890         7.002  0.156      0.739   close
+Median 1 to 3 h after                   4.587        2.970         6.051           7.774        4.470             4.495    4.388         7.234  0.297      0.083    fair
+Median 3 to 8 h after                   4.185        2.381         6.056           5.632        1.402             2.550    5.230         6.414  0.149      0.774   close
+Hours until below 5                     2.062        0.966         3.432           2.496        0.750             1.000    3.694         3.413  0.133      0.821   close
+Readings above 30 before it, share      0.515        0.392         0.627           0.449        0.544             0.418    0.320         0.210  0.269      0.140   close
+
+X-ray
+                                                 real_mean  real_95_low  real_95_high  synthetic_mean  real_median  synthetic_median  real_sd  synthetic_sd     KS  KS_pvalue verdict
+statistic                                                                                                                                                                            
+Films per day of recording                           2.127        1.830         2.402           2.311        2.231             2.068    0.619         1.251  0.233      0.423   close
+First film, h from first reading                    -4.451       -6.373        -2.836          -3.466       -4.350            -4.283    3.899         2.109  0.177      0.718   close
+Hours between films                                 19.527       16.644        22.105          20.692       19.350            20.733    5.807         4.496  0.238      0.401   close
+Films before 08:00, share                            0.541        0.451         0.650           0.530        0.500             0.500    0.188         0.210  0.193      0.364   close
+Films after the recording, share                     0.157        0.056         0.261           0.158        0.000             0.000    0.222         0.217  0.103      0.830   close
+Any T or TH finding, share                           0.267        0.067         0.467           0.210        0.000             0.000    0.458         0.409  0.057      0.732   close
+Effusion above Z, share of films                     0.040        0.000         0.097           0.023        0.000             0.000    0.116         0.103  0.073      0.594   close
+PneumothoraxSize above Z, share of films             0.567        0.348         0.761           0.592        0.667             0.625    0.408         0.389  0.103      0.919   close
+SubcuEmphysema above Z, share of films               0.407        0.194         0.624           0.405        0.000             0.333    0.464         0.400  0.123      0.847   close
+Effusion unchanged between films, share              0.964        0.916         1.000           0.978        1.000             1.000    0.097         0.097  0.083      0.222   close
+PneumothoraxSize unchanged between films, share      0.696        0.496         0.875           0.775        0.938             1.000    0.400         0.321  0.131      0.717   close
+SubcuEmphysema unchanged between films, share        0.858        0.752         0.953           0.824        1.000             1.000    0.204         0.265  0.073      0.968   close
+
+REAL-VS-REAL HALF-SPLIT NOISE FLOOR (KS, 200 SPLITS)
+                         median    min    max
+signal                                       
+AirLeakFlow               0.181  0.072  0.392
+LOWESSFluidOutput         0.146  0.070  0.379
+MeasuredPleuralPressure   0.125  0.042  0.349
+
+LABEL-SIGNAL TESTS (FIRST 16 HOURS ONLY)
+           spearman_air_mean_16h_vs_TOptimal  pvalue    n
+dataset                                                  
+Real                                  0.5658     0.0   78
+Synthetic                             0.5567     0.0  100
+AUC for TOptimal > 24 h (patient bootstrap 95% interval):
+                              AUC  95_low  95_high
+test                                              
+Train synthetic, test real  0.679   0.535    0.810
+Real only, 5-fold           0.804   0.677    0.911
+Partly circular: synthetic air leak is built to meet the criteria at a resolution time taken from real patients, so an AUC above 0.5 is partly by construction.
+
+REAL-VS-SYNTHETIC CLASSIFIER
+Patient-level cross-validated AUC: 0.912; without X-ray counts: 0.520
+Top patient-level absolute standardized drivers:
+CXR events                                2.6682
+AirLeakFlow.min                           2.0575
+AirLeakFlow.median                        1.2420
+AirLeakFlow.mean                          1.1981
+LOWESSFluidOutput.lag1_autocorrelation    0.8405
+MeasuredPleuralPressure.median            0.7988
+Flow records                              0.5061
+LOWESSFluidOutput.min                     0.5054
+DurationHours                             0.5042
+LOWESSFluidOutput.first                   0.4471
+Six-hour window AUC (GroupKFold by patient): 0.336
+Top window-level absolute standardized drivers:
+MeasuredPleuralPressure    0.0864
+AirLeakFlow                0.0623
+LOWESSFluidOutput          0.0249
+
+POOLED READING DISTRIBUTIONS
+                         real_readings  synthetic_readings     KS  Wasserstein
+signal                                                                        
+AirLeakFlow                      25828               33467  0.064       51.849
+LOWESSFluidOutput                25828               33467  0.058       33.416
+MeasuredPleuralPressure          25828               33467  0.069        0.090
+
+POOLED READING CORRELATIONS
+Real:
+                         AirLeakFlow  LOWESSFluidOutput  MeasuredPleuralPressure
+AirLeakFlow                    1.000              0.714                    0.099
+LOWESSFluidOutput              0.714              1.000                    0.191
+MeasuredPleuralPressure        0.099              0.191                    1.000
+Synthetic:
+                         AirLeakFlow  LOWESSFluidOutput  MeasuredPleuralPressure
+AirLeakFlow                    1.000              0.567                    0.181
+LOWESSFluidOutput              0.567              1.000                   -0.086
+MeasuredPleuralPressure        0.181             -0.086                    1.000
+
+MEAN WITHIN-PATIENT CORRELATIONS
+Real:
+                                              mean    std  count
+pair                                                            
+AirLeakFlow / LOWESSFluidOutput             -0.216  0.344     75
+AirLeakFlow / MeasuredPleuralPressure       -0.004  0.411     79
+LOWESSFluidOutput / MeasuredPleuralPressure  0.109  0.404     75
+Synthetic:
+                                              mean    std  count
+pair                                                            
+AirLeakFlow / LOWESSFluidOutput             -0.245  0.256     94
+AirLeakFlow / MeasuredPleuralPressure       -0.072  0.208    100
+LOWESSFluidOutput / MeasuredPleuralPressure  0.152  0.423     94
+
+CXR SUMMARY
+Real: events per patient {'count': 79.0, 'mean': 0.89, 'std': 2.52, 'min': 0.0, '25%': 0.0, '50%': 0.0, '75%': 0.0, 'max': 17.0}
+Real: patients with CXR 15; events per CXR-positive patient {'count': 15.0, 'mean': 4.67, 'std': 4.05, 'min': 2.0, '25%': 2.0, '50%': 3.0, '75%': 5.5, 'max': 17.0}
+Real: first film hours from first flow reading {'count': 15.0, 'mean': -4.45, 'std': 3.9, 'min': -16.82, '25%': -4.78, '50%': -4.35, '75%': -3.79, 'max': 1.1}
+Real: inter-film gap hours {'count': 55.0, 'mean': 22.0, 'std': 14.95, 'min': 0.42, '25%': 16.67, '50%': 21.48, '75%': 24.42, 'max': 106.08}
+Real: unchanged between films {'Effusion': np.float64(0.9454545454545454), 'PneumothoraxSize': np.float64(0.7818181818181819), 'SubcuEmphysema': np.float64(0.7818181818181819)}
+Real: grade mix {'Effusion': {'O': 0.057, 'Z': 0.943}, 'PneumothoraxSize': {'O': 0.6, 'T': 0.043, 'TH': 0.043, 'Z': 0.314}, 'SubcuEmphysema': {'O': 0.271, 'T': 0.114, 'TH': 0.257, 'Z': 0.357}}
+Real: CXR hour-of-day distribution {5: 0.029, 6: 0.471, 7: 0.029, 8: 0.057, 9: 0.043, 10: 0.014, 11: 0.086, 12: 0.043, 13: 0.071, 14: 0.057, 15: 0.029, 16: 0.043, 17: 0.029}
+Real: films before flow start 0.186
+Real: films after flow end 0.286
+Real: Effusion grades above O 0
+Synthetic: events per patient {'count': 100.0, 'mean': 4.23, 'std': 2.44, 'min': 1.0, '25%': 2.0, '50%': 4.0, '75%': 5.0, 'max': 13.0}
+Synthetic: patients with CXR 100; events per CXR-positive patient {'count': 100.0, 'mean': 4.23, 'std': 2.44, 'min': 1.0, '25%': 2.0, '50%': 4.0, '75%': 5.0, 'max': 13.0}
+Synthetic: first film hours from first flow reading {'count': 100.0, 'mean': -3.47, 'std': 2.11, 'min': -5.37, '25%': -4.66, '50%': -4.28, '75%': -3.95, 'max': 1.4}
+Synthetic: inter-film gap hours {'count': 323.0, 'mean': 22.32, 'std': 9.16, 'min': 0.9, '25%': 17.6, '50%': 23.13, '75%': 24.48, 'max': 72.32}
+Synthetic: unchanged between films {'Effusion': np.float64(0.9659442724458205), 'PneumothoraxSize': np.float64(0.7987616099071208), 'SubcuEmphysema': np.float64(0.8235294117647058)}
+Synthetic: grade mix {'Effusion': {'O': 0.033, 'Z': 0.967}, 'PneumothoraxSize': {'O': 0.532, 'T': 0.021, 'TH': 0.019, 'Z': 0.428}, 'SubcuEmphysema': {'O': 0.284, 'T': 0.038, 'TH': 0.137, 'Z': 0.541}}
+Synthetic: CXR hour-of-day distribution {4: 0.002, 5: 0.182, 6: 0.362, 7: 0.021, 8: 0.026, 9: 0.024, 10: 0.047, 11: 0.078, 12: 0.083, 13: 0.033, 14: 0.031, 15: 0.031, 16: 0.035, 17: 0.007, 18: 0.012, 19: 0.002, 20: 0.007, 21: 0.005, 22: 0.007, 23: 0.005}
+Synthetic: films before flow start 0.194
+Synthetic: films after flow end 0.208
+Synthetic: Effusion grades above O 0
+
+PATIENT PROFILE DISTANCE METHOD
+RMS distance across per-patient signal medians/means, duration, records, and TOptimal,
+standardized by the complete real-patient cohort; use as a similarity screen, not proof of copying.
+
+NEAREST-NEIGHBOR LEAKAGE BASELINE
+Real distances are leave-one-out; synthetic distances use the same complete real reference and scaling.
+Complete profiles: 78 real; 100 synthetic
+       real_leave_one_out  synthetic_to_real
+count              78.000            100.000
+mean                0.292              0.226
+std                 0.543              0.284
+min                 0.014              0.022
+5%                  0.026              0.026
+10%                 0.038              0.035
+25%                 0.059              0.056
+50%                 0.110              0.140
+75%                 0.259              0.295
+90%                 0.559              0.487
+95%                 1.524              0.750
+max                 3.427              2.026
+Synthetic share below real 5th percentile: 0.050; median synthetic/real distance ratio: 1.270
+
+CLOSEST SYNTHETIC/REAL PATIENT PROFILES
+             nearest_real_id  standardized_rms_distance
+synthetic_id                                           
+003                      792                      0.022
+059                      849                      0.023
+011                      792                      0.024
+039                      820                      0.024
+070                      850                      0.025
+057                      848                      0.026
+043                      851                      0.029
+095                      848                      0.031
+037                      848                      0.032
+087                      792                      0.033
+Exact matching three-signal flow traces: 0
+
+Hourly median and 10th/90th percentile curves: comparison_hourly_curves.csv

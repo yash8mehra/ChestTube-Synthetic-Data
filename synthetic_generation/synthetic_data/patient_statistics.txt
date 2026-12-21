@@ -1,0 +1,3204 @@
+PATIENT STATISTICS
+==================
+
+Number of patients: 100
+
+Patient 001
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.06
+Median:   2.51
+Mean:     7.49
+Maximum:  81.80
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   620.00
+Mean:     609.13
+Maximum:  1264.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.83
+Median:   1.10
+Mean:     1.17
+Maximum:  2.71
+
+Other Information
+-----------------
+Sex, weight:  M, 65.8 kg
+TOptimal:     24.0
+DurationHours: 151.2
+Flow records: 343
+CXR events:   9
+
+Patient 002
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.27
+Maximum:  5.42
+
+LOWESSFluidOutput
+------------------
+Minimum:  167.00
+Median:   369.00
+Mean:     407.10
+Maximum:  690.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.09
+Median:   1.92
+Mean:     1.95
+Maximum:  3.98
+
+Other Information
+-----------------
+Sex, weight:  M, 90.1 kg
+TOptimal:     34.833
+DurationHours: 45.2
+Flow records: 271
+CXR events:   4
+
+Patient 003
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.30
+Mean:     0.49
+Maximum:  3.29
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   43.50
+Mean:     39.22
+Maximum:  67.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.47
+Median:   1.04
+Mean:     1.05
+Maximum:  1.57
+
+Other Information
+-----------------
+Sex, weight:  M, 83.6 kg
+TOptimal:     24.0
+DurationHours: 19.8
+Flow records: 120
+CXR events:   2
+
+Patient 004
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   4.40
+Mean:     11.39
+Maximum:  150.01
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   911.00
+Mean:     759.70
+Maximum:  1206.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.98
+Median:   1.41
+Mean:     1.41
+Maximum:  2.35
+
+Other Information
+-----------------
+Sex, weight:  F, 58.2 kg
+TOptimal:     34.0
+DurationHours: 119.2
+Flow records: 711
+CXR events:   6
+
+Patient 005
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     13.78
+Maximum:  204.20
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   227.00
+Mean:     191.68
+Maximum:  318.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.38
+Median:   0.82
+Mean:     0.89
+Maximum:  2.07
+
+Other Information
+-----------------
+Sex, weight:  M, 66.3 kg
+TOptimal:     24.0
+DurationHours: 52.2
+Flow records: 310
+CXR events:   3
+
+Patient 006
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.67
+Mean:     0.82
+Maximum:  6.13
+
+LOWESSFluidOutput
+------------------
+Minimum:  51.00
+Median:   751.50
+Mean:     752.35
+Maximum:  1217.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.01
+Median:   1.31
+Mean:     1.35
+Maximum:  2.16
+
+Other Information
+-----------------
+Sex, weight:  F, 89.8 kg
+TOptimal:     24.0
+DurationHours: 80.2
+Flow records: 480
+CXR events:   6
+
+Patient 007
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.11
+Mean:     1.94
+Maximum:  217.63
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   56.50
+Mean:     67.78
+Maximum:  153.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.42
+Median:   0.80
+Mean:     0.82
+Maximum:  1.35
+
+Other Information
+-----------------
+Sex, weight:  M, 86.7 kg
+TOptimal:     24.0
+DurationHours: 26.3
+Flow records: 158
+CXR events:   2
+
+Patient 008
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.32
+Maximum:  3.21
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   186.00
+Mean:     240.73
+Maximum:  495.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.79
+Median:   1.17
+Mean:     1.22
+Maximum:  2.15
+
+Other Information
+-----------------
+Sex, weight:  F, 64.6 kg
+TOptimal:     24.0
+DurationHours: 45.0
+Flow records: 271
+CXR events:   3
+
+Patient 009
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.79
+Median:   6.80
+Mean:     13.27
+Maximum:  168.54
+
+LOWESSFluidOutput
+------------------
+Minimum:  39.00
+Median:   193.00
+Mean:     186.03
+Maximum:  429.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.73
+Median:   1.01
+Mean:     1.05
+Maximum:  1.62
+
+Other Information
+-----------------
+Sex, weight:  F, 70.7 kg
+TOptimal:     46.333
+DurationHours: 65.3
+Flow records: 390
+CXR events:   4
+
+Patient 010
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.06
+Mean:     0.27
+Maximum:  2.79
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   42.00
+Mean:     34.60
+Maximum:  60.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.10
+Median:   0.63
+Mean:     0.60
+Maximum:  1.18
+
+Other Information
+-----------------
+Sex, weight:  M, 92.5 kg
+TOptimal:     24.0
+DurationHours: 19.7
+Flow records: 118
+CXR events:   2
+
+Patient 011
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.05
+Median:   2.65
+Mean:     7.56
+Maximum:  108.57
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   46.00
+Mean:     45.60
+Maximum:  76.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.70
+Median:   1.02
+Mean:     1.02
+Maximum:  1.40
+
+Other Information
+-----------------
+Sex, weight:  F, 53.1 kg
+TOptimal:     24.0
+DurationHours: 20.2
+Flow records: 121
+CXR events:   2
+
+Patient 012
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   13.27
+Mean:     19.70
+Maximum:  249.24
+
+LOWESSFluidOutput
+------------------
+Minimum:  123.00
+Median:   363.00
+Mean:     407.52
+Maximum:  801.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.93
+Median:   1.25
+Mean:     1.74
+Maximum:  3.76
+
+Other Information
+-----------------
+Sex, weight:  M, 73.3 kg
+TOptimal:     24.0
+DurationHours: 69.7
+Flow records: 416
+CXR events:   4
+
+Patient 013
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.15
+Median:   3.52
+Mean:     13.29
+Maximum:  179.83
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   68.00
+Mean:     72.57
+Maximum:  129.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.39
+Median:   0.80
+Mean:     0.85
+Maximum:  1.83
+
+Other Information
+-----------------
+Sex, weight:  M, 82.6 kg
+TOptimal:     47.989
+DurationHours: 43.0
+Flow records: 258
+CXR events:   4
+
+Patient 014
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   35.17
+Mean:     58.35
+Maximum:  523.40
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   307.00
+Mean:     282.39
+Maximum:  608.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  2.01
+Median:   2.12
+Mean:     2.12
+Maximum:  2.26
+
+Other Information
+-----------------
+Sex, weight:  F, 48.4 kg
+TOptimal:     37.333
+DurationHours: 65.8
+Flow records: 393
+CXR events:   6
+
+Patient 015
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  42.75
+Median:   134.18
+Mean:     150.13
+Maximum:  369.74
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   1277.00
+Mean:     1095.48
+Maximum:  1635.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.07
+Median:   0.83
+Mean:     1.07
+Maximum:  4.85
+
+Other Information
+-----------------
+Sex, weight:  M, 106.4 kg
+TOptimal:     180.913
+DurationHours: 131.3
+Flow records: 785
+CXR events:   6
+
+Patient 016
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     1.81
+Maximum:  312.22
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   234.00
+Mean:     349.94
+Maximum:  737.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.85
+Median:   1.12
+Mean:     1.14
+Maximum:  1.57
+
+Other Information
+-----------------
+Sex, weight:  M, 70.1 kg
+TOptimal:     24.0
+DurationHours: 43.2
+Flow records: 259
+CXR events:   3
+
+Patient 017
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.53
+Mean:     3.53
+Maximum:  420.99
+
+LOWESSFluidOutput
+------------------
+Minimum:  60.00
+Median:   205.50
+Mean:     174.94
+Maximum:  345.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.92
+Median:   1.27
+Mean:     1.30
+Maximum:  1.72
+
+Other Information
+-----------------
+Sex, weight:  F, 71.1 kg
+TOptimal:     24.0
+DurationHours: 48.8
+Flow records: 292
+CXR events:   3
+
+Patient 018
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   9.79
+Mean:     29.29
+Maximum:  541.61
+
+LOWESSFluidOutput
+------------------
+Minimum:  41.00
+Median:   604.00
+Mean:     453.36
+Maximum:  718.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.90
+Median:   1.06
+Mean:     1.09
+Maximum:  1.87
+
+Other Information
+-----------------
+Sex, weight:  F, 77.7 kg
+TOptimal:     78.667
+DurationHours: 116.2
+Flow records: 698
+CXR events:   8
+
+Patient 019
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  1.40
+Median:   12.80
+Mean:     16.04
+Maximum:  121.41
+
+LOWESSFluidOutput
+------------------
+Minimum:  38.00
+Median:   248.50
+Mean:     201.46
+Maximum:  302.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.33
+Median:   1.20
+Mean:     1.28
+Maximum:  2.81
+
+Other Information
+-----------------
+Sex, weight:  M, 92.1 kg
+TOptimal:     24.0
+DurationHours: 50.2
+Flow records: 300
+CXR events:   6
+
+Patient 020
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  2.19
+Median:   33.07
+Mean:     46.73
+Maximum:  244.65
+
+LOWESSFluidOutput
+------------------
+Minimum:  103.00
+Median:   250.50
+Mean:     332.37
+Maximum:  666.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.06
+Median:   0.56
+Mean:     0.63
+Maximum:  2.40
+
+Other Information
+-----------------
+Sex, weight:  M, 81.4 kg
+TOptimal:     49.5
+DurationHours: 65.7
+Flow records: 392
+CXR events:   13
+
+Patient 021
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.78
+Maximum:  20.33
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   469.50
+Mean:     504.46
+Maximum:  973.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.75
+Median:   0.94
+Mean:     0.94
+Maximum:  1.30
+
+Other Information
+-----------------
+Sex, weight:  F, 85.7 kg
+TOptimal:     24.0
+DurationHours: 69.0
+Flow records: 414
+CXR events:   5
+
+Patient 022
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.00
+Mean:     1.61
+Maximum:  15.99
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   36.00
+Mean:     37.99
+Maximum:  69.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.80
+Median:   0.99
+Mean:     0.99
+Maximum:  1.31
+
+Other Information
+-----------------
+Sex, weight:  F, 65.2 kg
+TOptimal:     24.0
+DurationHours: 25.7
+Flow records: 155
+CXR events:   2
+
+Patient 023
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  609.21
+Median:   1632.60
+Mean:     1710.41
+Maximum:  3894.55
+
+LOWESSFluidOutput
+------------------
+Minimum:  50.00
+Median:   2432.00
+Mean:     2347.94
+Maximum:  3618.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.02
+Median:   0.58
+Mean:     0.69
+Maximum:  3.45
+
+Other Information
+-----------------
+Sex, weight:  F, 85.7 kg
+TOptimal:     401.686
+DurationHours: 296.2
+Flow records: 1769
+CXR events:   13
+
+Patient 024
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   5.31
+Mean:     11.99
+Maximum:  57.04
+
+LOWESSFluidOutput
+------------------
+Minimum:  71.00
+Median:   122.00
+Mean:     114.34
+Maximum:  128.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.10
+Median:   0.97
+Mean:     0.92
+Maximum:  2.05
+
+Other Information
+-----------------
+Sex, weight:  M, 110.5 kg
+TOptimal:     24.0
+DurationHours: 21.8
+Flow records: 131
+CXR events:   5
+
+Patient 025
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.15
+Mean:     0.67
+Maximum:  6.54
+
+LOWESSFluidOutput
+------------------
+Minimum:  39.00
+Median:   39.00
+Mean:     39.00
+Maximum:  39.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.89
+Median:   1.25
+Mean:     1.27
+Maximum:  1.78
+
+Other Information
+-----------------
+Sex, weight:  F, 66.8 kg
+TOptimal:     24.0
+DurationHours: 23.0
+Flow records: 139
+CXR events:   2
+
+Patient 026
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.16
+Median:   10.23
+Mean:     20.03
+Maximum:  143.89
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   88.50
+Mean:     101.86
+Maximum:  210.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.76
+Median:   1.22
+Mean:     1.26
+Maximum:  2.54
+
+Other Information
+-----------------
+Sex, weight:  M, 81.9 kg
+TOptimal:     24.0
+DurationHours: 45.2
+Flow records: 270
+CXR events:   4
+
+Patient 027
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  2.21
+Median:   15.34
+Mean:     17.16
+Maximum:  50.53
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.23
+Median:   0.78
+Mean:     0.75
+Maximum:  2.00
+
+Other Information
+-----------------
+Sex, weight:  F, 44.0 kg
+TOptimal:     24.0
+DurationHours: 19.8
+Flow records: 120
+CXR events:   2
+
+Patient 028
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.03
+Mean:     0.22
+Maximum:  2.25
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   13.00
+Mean:     48.49
+Maximum:  207.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.91
+Median:   2.06
+Mean:     2.06
+Maximum:  2.26
+
+Other Information
+-----------------
+Sex, weight:  M, 70.4 kg
+TOptimal:     23.0
+DurationHours: 21.3
+Flow records: 128
+CXR events:   2
+
+Patient 029
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   4.43
+Mean:     36.58
+Maximum:  690.61
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   323.00
+Mean:     323.76
+Maximum:  554.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.01
+Median:   1.42
+Mean:     1.45
+Maximum:  2.26
+
+Other Information
+-----------------
+Sex, weight:  M, 82.0 kg
+TOptimal:     60.333
+DurationHours: 68.5
+Flow records: 410
+CXR events:   6
+
+Patient 030
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.91
+Median:   11.01
+Mean:     34.40
+Maximum:  5254.44
+
+LOWESSFluidOutput
+------------------
+Minimum:  43.00
+Median:   289.00
+Mean:     299.36
+Maximum:  728.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.91
+Median:   1.25
+Mean:     1.27
+Maximum:  2.40
+
+Other Information
+-----------------
+Sex, weight:  M, 86.4 kg
+TOptimal:     24.0
+DurationHours: 45.5
+Flow records: 273
+CXR events:   9
+
+Patient 031
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   5.24
+Mean:     16.10
+Maximum:  113.64
+
+LOWESSFluidOutput
+------------------
+Minimum:  107.00
+Median:   176.00
+Mean:     169.87
+Maximum:  189.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.74
+Median:   0.93
+Mean:     0.94
+Maximum:  1.25
+
+Other Information
+-----------------
+Sex, weight:  M, 87.4 kg
+TOptimal:     38.5
+DurationHours: 39.3
+Flow records: 235
+CXR events:   3
+
+Patient 032
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.45
+Mean:     0.92
+Maximum:  6.08
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   18.50
+Mean:     22.99
+Maximum:  66.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.61
+Median:   0.98
+Mean:     1.00
+Maximum:  1.76
+
+Other Information
+-----------------
+Sex, weight:  F, 77.9 kg
+TOptimal:     24.0
+DurationHours: 18.5
+Flow records: 112
+CXR events:   3
+
+Patient 033
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   2.96
+Mean:     6.21
+Maximum:  242.89
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   396.00
+Mean:     374.19
+Maximum:  557.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.68
+Median:   0.96
+Mean:     0.96
+Maximum:  1.29
+
+Other Information
+-----------------
+Sex, weight:  F, 72.9 kg
+TOptimal:     82.833
+DurationHours: 83.8
+Flow records: 501
+CXR events:   7
+
+Patient 034
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  1131.37
+Median:   2831.55
+Mean:     2930.47
+Maximum:  5966.91
+
+LOWESSFluidOutput
+------------------
+Minimum:  48.00
+Median:   1335.50
+Mean:     1369.61
+Maximum:  2623.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.85
+Median:   1.99
+Mean:     2.25
+Maximum:  3.73
+
+Other Information
+-----------------
+Sex, weight:  M, 83.0 kg
+TOptimal:     437.278
+DurationHours: 304.2
+Flow records: 1812
+CXR events:   12
+
+Patient 035
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.20
+Mean:     6.16
+Maximum:  141.52
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   3.00
+Mean:     15.47
+Maximum:  62.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.81
+Median:   0.94
+Mean:     0.97
+Maximum:  1.36
+
+Other Information
+-----------------
+Sex, weight:  F, 90.3 kg
+TOptimal:     24.0
+DurationHours: 21.3
+Flow records: 129
+CXR events:   2
+
+Patient 036
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.48
+Maximum:  12.40
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   169.00
+Mean:     240.48
+Maximum:  644.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.21
+Median:   1.29
+Mean:     1.22
+Maximum:  2.19
+
+Other Information
+-----------------
+Sex, weight:  M, 81.8 kg
+TOptimal:     24.0
+DurationHours: 47.5
+Flow records: 284
+CXR events:   4
+
+Patient 037
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.49
+Mean:     1.38
+Maximum:  28.10
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.75
+Median:   1.04
+Mean:     1.05
+Maximum:  1.32
+
+Other Information
+-----------------
+Sex, weight:  M, 73.9 kg
+TOptimal:     23.0
+DurationHours: 17.7
+Flow records: 107
+CXR events:   2
+
+Patient 038
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   12.16
+Mean:     15.52
+Maximum:  195.25
+
+LOWESSFluidOutput
+------------------
+Minimum:  59.00
+Median:   676.00
+Mean:     610.24
+Maximum:  1256.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.61
+Median:   1.30
+Mean:     1.41
+Maximum:  3.79
+
+Other Information
+-----------------
+Sex, weight:  M, 115.5 kg
+TOptimal:     24.0
+DurationHours: 155.8
+Flow records: 927
+CXR events:   7
+
+Patient 039
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.86
+Mean:     2.12
+Maximum:  105.99
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   61.00
+Mean:     52.95
+Maximum:  69.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.30
+Median:   0.71
+Mean:     0.73
+Maximum:  1.35
+
+Other Information
+-----------------
+Sex, weight:  M, 87.9 kg
+TOptimal:     24.0
+DurationHours: 21.2
+Flow records: 128
+CXR events:   2
+
+Patient 040
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.91
+Median:   7.95
+Mean:     12.63
+Maximum:  120.37
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   346.00
+Mean:     457.52
+Maximum:  1026.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.44
+Median:   1.02
+Mean:     0.96
+Maximum:  1.61
+
+Other Information
+-----------------
+Sex, weight:  M, 75.7 kg
+TOptimal:     24.0
+DurationHours: 40.0
+Flow records: 239
+CXR events:   4
+
+Patient 041
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.52
+Mean:     2.85
+Maximum:  50.29
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   163.00
+Mean:     269.82
+Maximum:  904.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.06
+Median:   1.37
+Mean:     1.39
+Maximum:  1.95
+
+Other Information
+-----------------
+Sex, weight:  F, 80.9 kg
+TOptimal:     24.0
+DurationHours: 64.5
+Flow records: 387
+CXR events:   4
+
+Patient 042
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.54
+Mean:     0.91
+Maximum:  13.48
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   54.00
+Mean:     41.98
+Maximum:  60.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.76
+Median:   0.87
+Mean:     0.89
+Maximum:  1.19
+
+Other Information
+-----------------
+Sex, weight:  F, 66.5 kg
+TOptimal:     24.0
+DurationHours: 20.7
+Flow records: 125
+CXR events:   2
+
+Patient 043
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.13
+Mean:     8.15
+Maximum:  109.60
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   111.00
+Mean:     99.94
+Maximum:  160.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.48
+Median:   1.38
+Mean:     1.36
+Maximum:  2.39
+
+Other Information
+-----------------
+Sex, weight:  M, 127.2 kg
+TOptimal:     24.0
+DurationHours: 22.7
+Flow records: 136
+CXR events:   4
+
+Patient 044
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.11
+Mean:     0.70
+Maximum:  38.19
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   117.00
+Mean:     151.79
+Maximum:  348.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.43
+Median:   0.98
+Mean:     0.98
+Maximum:  1.45
+
+Other Information
+-----------------
+Sex, weight:  M, 76.0 kg
+TOptimal:     24.0
+DurationHours: 50.2
+Flow records: 302
+CXR events:   3
+
+Patient 045
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.59
+Mean:     2.52
+Maximum:  19.87
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   3.00
+Mean:     28.64
+Maximum:  105.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.03
+Median:   1.29
+Mean:     1.36
+Maximum:  2.19
+
+Other Information
+-----------------
+Sex, weight:  M, 74.6 kg
+TOptimal:     24.0
+DurationHours: 39.3
+Flow records: 237
+CXR events:   4
+
+Patient 046
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.15
+Mean:     0.50
+Maximum:  19.15
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   31.50
+Mean:     45.73
+Maximum:  120.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.80
+Median:   1.44
+Mean:     1.44
+Maximum:  2.29
+
+Other Information
+-----------------
+Sex, weight:  M, 85.4 kg
+TOptimal:     24.0
+DurationHours: 24.7
+Flow records: 148
+CXR events:   4
+
+Patient 047
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.84
+Mean:     14.48
+Maximum:  220.13
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   104.00
+Mean:     86.91
+Maximum:  142.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.85
+Median:   1.09
+Mean:     1.13
+Maximum:  2.18
+
+Other Information
+-----------------
+Sex, weight:  M, 112.4 kg
+TOptimal:     24.0
+DurationHours: 42.5
+Flow records: 255
+CXR events:   5
+
+Patient 048
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.27
+Mean:     0.75
+Maximum:  10.40
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   90.00
+Mean:     92.18
+Maximum:  176.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.56
+Median:   0.92
+Mean:     0.96
+Maximum:  1.67
+
+Other Information
+-----------------
+Sex, weight:  F, 50.2 kg
+TOptimal:     24.0
+DurationHours: 19.3
+Flow records: 117
+CXR events:   2
+
+Patient 049
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.16
+Maximum:  6.10
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   45.00
+Mean:     35.00
+Maximum:  58.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.79
+Median:   1.23
+Mean:     1.24
+Maximum:  1.84
+
+Other Information
+-----------------
+Sex, weight:  M, 70.6 kg
+TOptimal:     23.0
+DurationHours: 19.0
+Flow records: 115
+CXR events:   6
+
+Patient 050
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   9.53
+Mean:     12.16
+Maximum:  71.64
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   425.00
+Mean:     352.04
+Maximum:  555.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.79
+Median:   1.01
+Mean:     1.02
+Maximum:  1.26
+
+Other Information
+-----------------
+Sex, weight:  F, 87.7 kg
+TOptimal:     60.5
+DurationHours: 66.0
+Flow records: 395
+CXR events:   3
+
+Patient 051
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.37
+Median:   4.82
+Mean:     5.67
+Maximum:  26.42
+
+LOWESSFluidOutput
+------------------
+Minimum:  30.00
+Median:   351.00
+Mean:     298.72
+Maximum:  595.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.76
+Median:   0.93
+Mean:     0.95
+Maximum:  1.18
+
+Other Information
+-----------------
+Sex, weight:  F, 58.8 kg
+TOptimal:     24.0
+DurationHours: 45.5
+Flow records: 271
+CXR events:   4
+
+Patient 052
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   2.26
+Mean:     17.94
+Maximum:  4451.99
+
+LOWESSFluidOutput
+------------------
+Minimum:  40.00
+Median:   443.50
+Mean:     462.27
+Maximum:  1055.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.10
+Median:   1.58
+Mean:     1.60
+Maximum:  2.29
+
+Other Information
+-----------------
+Sex, weight:  M, 83.2 kg
+TOptimal:     23.0
+DurationHours: 68.2
+Flow records: 406
+CXR events:   4
+
+Patient 053
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.23
+Mean:     0.34
+Maximum:  4.88
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   168.50
+Mean:     162.31
+Maximum:  276.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.07
+Median:   0.82
+Mean:     0.97
+Maximum:  3.13
+
+Other Information
+-----------------
+Sex, weight:  F, 71.5 kg
+TOptimal:     24.0
+DurationHours: 44.3
+Flow records: 266
+CXR events:   3
+
+Patient 054
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.28
+Maximum:  3.18
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   60.00
+Mean:     55.20
+Maximum:  78.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.27
+Median:   -0.22
+Mean:     -0.10
+Maximum:  0.93
+
+Other Information
+-----------------
+Sex, weight:  M, 86.0 kg
+TOptimal:     24.0
+DurationHours: 21.7
+Flow records: 130
+CXR events:   2
+
+Patient 055
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  634.60
+Median:   1565.12
+Mean:     1590.34
+Maximum:  3326.27
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   2057.50
+Mean:     1866.84
+Maximum:  3269.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.76
+Median:   1.01
+Mean:     1.03
+Maximum:  1.51
+
+Other Information
+-----------------
+Sex, weight:  F, 58.8 kg
+TOptimal:     193.324
+DurationHours: 192.3
+Flow records: 1150
+CXR events:   9
+
+Patient 056
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.14
+Mean:     0.55
+Maximum:  18.72
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.37
+Median:   2.74
+Mean:     2.65
+Maximum:  3.50
+
+Other Information
+-----------------
+Sex, weight:  F, 93.0 kg
+TOptimal:     24.0
+DurationHours: 22.7
+Flow records: 137
+CXR events:   2
+
+Patient 057
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  3.96
+Median:   16.91
+Mean:     20.79
+Maximum:  105.21
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   6.00
+Mean:     12.08
+Maximum:  50.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.83
+Median:   1.00
+Mean:     1.02
+Maximum:  1.56
+
+Other Information
+-----------------
+Sex, weight:  F, 64.2 kg
+TOptimal:     24.0
+DurationHours: 19.7
+Flow records: 119
+CXR events:   2
+
+Patient 058
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   9.10
+Mean:     16.58
+Maximum:  139.73
+
+LOWESSFluidOutput
+------------------
+Minimum:  50.00
+Median:   333.00
+Mean:     302.66
+Maximum:  579.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.66
+Median:   0.86
+Mean:     0.87
+Maximum:  1.20
+
+Other Information
+-----------------
+Sex, weight:  M, 92.9 kg
+TOptimal:     105.833
+DurationHours: 134.7
+Flow records: 805
+CXR events:   6
+
+Patient 059
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     17.48
+Maximum:  221.76
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   99.00
+Mean:     84.34
+Maximum:  110.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.74
+Median:   0.98
+Mean:     1.00
+Maximum:  1.57
+
+Other Information
+-----------------
+Sex, weight:  M, 88.8 kg
+TOptimal:     24.0
+DurationHours: 19.2
+Flow records: 116
+CXR events:   3
+
+Patient 060
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   10.59
+Mean:     12.00
+Maximum:  104.39
+
+LOWESSFluidOutput
+------------------
+Minimum:  69.00
+Median:   294.00
+Mean:     312.31
+Maximum:  713.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.82
+Median:   0.95
+Mean:     0.96
+Maximum:  1.18
+
+Other Information
+-----------------
+Sex, weight:  F, 61.9 kg
+TOptimal:     24.0
+DurationHours: 67.8
+Flow records: 408
+CXR events:   4
+
+Patient 061
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.87
+Mean:     24.37
+Maximum:  1483.14
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   844.00
+Mean:     779.23
+Maximum:  1522.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.74
+Median:   0.99
+Mean:     1.00
+Maximum:  1.40
+
+Other Information
+-----------------
+Sex, weight:  M, 76.6 kg
+TOptimal:     207.667
+DurationHours: 218.2
+Flow records: 1306
+CXR events:   10
+
+Patient 062
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  262.74
+Median:   515.65
+Mean:     544.41
+Maximum:  979.01
+
+LOWESSFluidOutput
+------------------
+Minimum:  70.00
+Median:   1163.00
+Mean:     1246.47
+Maximum:  2671.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.53
+Median:   0.70
+Mean:     0.72
+Maximum:  1.29
+
+Other Information
+-----------------
+Sex, weight:  M, 78.1 kg
+TOptimal:     271.122
+DurationHours: 166.2
+Flow records: 995
+CXR events:   9
+
+Patient 063
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.02
+Mean:     0.11
+Maximum:  2.46
+
+LOWESSFluidOutput
+------------------
+Minimum:  59.00
+Median:   300.50
+Mean:     267.70
+Maximum:  371.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.16
+Median:   0.64
+Mean:     0.67
+Maximum:  1.34
+
+Other Information
+-----------------
+Sex, weight:  M, 91.0 kg
+TOptimal:     24.0
+DurationHours: 42.3
+Flow records: 252
+CXR events:   3
+
+Patient 064
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.11
+Mean:     13.64
+Maximum:  126.24
+
+LOWESSFluidOutput
+------------------
+Minimum:  28.00
+Median:   50.00
+Mean:     65.26
+Maximum:  173.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.75
+Median:   1.38
+Mean:     1.36
+Maximum:  2.13
+
+Other Information
+-----------------
+Sex, weight:  F, 65.5 kg
+TOptimal:     24.0
+DurationHours: 26.7
+Flow records: 159
+CXR events:   2
+
+Patient 065
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.63
+Mean:     2.11
+Maximum:  81.42
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   32.50
+Mean:     41.61
+Maximum:  84.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.01
+Median:   1.09
+Mean:     1.10
+Maximum:  1.26
+
+Other Information
+-----------------
+Sex, weight:  F, 68.1 kg
+TOptimal:     23.0
+DurationHours: 21.3
+Flow records: 128
+CXR events:   4
+
+Patient 066
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   12.77
+Mean:     22.85
+Maximum:  412.54
+
+LOWESSFluidOutput
+------------------
+Minimum:  53.00
+Median:   620.50
+Mean:     539.82
+Maximum:  1373.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.17
+Median:   0.32
+Mean:     1.06
+Maximum:  4.77
+
+Other Information
+-----------------
+Sex, weight:  M, 141.6 kg
+TOptimal:     101.154
+DurationHours: 94.8
+Flow records: 570
+CXR events:   4
+
+Patient 067
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.11
+Mean:     1.23
+Maximum:  38.27
+
+LOWESSFluidOutput
+------------------
+Minimum:  37.00
+Median:   819.00
+Mean:     757.43
+Maximum:  975.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.84
+Median:   1.11
+Mean:     1.12
+Maximum:  1.57
+
+Other Information
+-----------------
+Sex, weight:  M, 104.1 kg
+TOptimal:     63.0
+DurationHours: 66.8
+Flow records: 401
+CXR events:   4
+
+Patient 068
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.35
+Mean:     2.34
+Maximum:  29.84
+
+LOWESSFluidOutput
+------------------
+Minimum:  52.00
+Median:   382.50
+Mean:     407.97
+Maximum:  614.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.74
+Median:   2.65
+Mean:     2.58
+Maximum:  3.44
+
+Other Information
+-----------------
+Sex, weight:  M, 95.1 kg
+TOptimal:     24.0
+DurationHours: 72.0
+Flow records: 428
+CXR events:   4
+
+Patient 069
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.04
+Median:   1.02
+Mean:     2.47
+Maximum:  74.64
+
+LOWESSFluidOutput
+------------------
+Minimum:  26.00
+Median:   26.00
+Mean:     26.00
+Maximum:  26.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.13
+Median:   1.69
+Mean:     1.70
+Maximum:  2.21
+
+Other Information
+-----------------
+Sex, weight:  F, 91.9 kg
+TOptimal:     22.0
+DurationHours: 17.8
+Flow records: 108
+CXR events:   2
+
+Patient 070
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   6.75
+Mean:     18.96
+Maximum:  96.67
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   46.00
+Mean:     47.88
+Maximum:  147.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.90
+Median:   1.21
+Mean:     1.22
+Maximum:  1.75
+
+Other Information
+-----------------
+Sex, weight:  F, 69.3 kg
+TOptimal:     24.0
+DurationHours: 25.5
+Flow records: 153
+CXR events:   7
+
+Patient 071
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     2.29
+Maximum:  55.39
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   420.00
+Mean:     340.79
+Maximum:  442.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.89
+Median:   1.32
+Mean:     1.37
+Maximum:  2.22
+
+Other Information
+-----------------
+Sex, weight:  F, 63.5 kg
+TOptimal:     35.333
+DurationHours: 45.0
+Flow records: 270
+CXR events:   4
+
+Patient 072
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.38
+Mean:     0.72
+Maximum:  4.73
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   17.00
+Mean:     22.30
+Maximum:  51.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.07
+Median:   0.99
+Mean:     1.17
+Maximum:  3.01
+
+Other Information
+-----------------
+Sex, weight:  F, 68.1 kg
+TOptimal:     24.0
+DurationHours: 20.2
+Flow records: 122
+CXR events:   2
+
+Patient 073
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.33
+Mean:     2.09
+Maximum:  13.15
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   30.00
+Mean:     33.92
+Maximum:  51.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.81
+Median:   1.03
+Mean:     1.03
+Maximum:  1.41
+
+Other Information
+-----------------
+Sex, weight:  M, 92.9 kg
+TOptimal:     21.0
+DurationHours: 17.2
+Flow records: 103
+CXR events:   2
+
+Patient 074
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.25
+Median:   0.85
+Mean:     2.19
+Maximum:  45.44
+
+LOWESSFluidOutput
+------------------
+Minimum:  23.00
+Median:   73.00
+Mean:     71.79
+Maximum:  139.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.63
+Median:   1.52
+Mean:     1.46
+Maximum:  2.17
+
+Other Information
+-----------------
+Sex, weight:  F, 72.8 kg
+TOptimal:     22.0
+DurationHours: 17.2
+Flow records: 104
+CXR events:   4
+
+Patient 075
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.42
+Mean:     0.63
+Maximum:  3.32
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   37.00
+Mean:     33.48
+Maximum:  75.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.04
+Median:   1.34
+Mean:     1.37
+Maximum:  1.94
+
+Other Information
+-----------------
+Sex, weight:  F, 71.2 kg
+TOptimal:     24.0
+DurationHours: 21.7
+Flow records: 131
+CXR events:   2
+
+Patient 076
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   11.51
+Mean:     14.35
+Maximum:  92.79
+
+LOWESSFluidOutput
+------------------
+Minimum:  72.00
+Median:   307.00
+Mean:     283.04
+Maximum:  481.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.54
+Median:   1.03
+Mean:     1.07
+Maximum:  2.86
+
+Other Information
+-----------------
+Sex, weight:  F, 79.9 kg
+TOptimal:     24.0
+DurationHours: 147.7
+Flow records: 885
+CXR events:   7
+
+Patient 077
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.31
+Maximum:  3.71
+
+LOWESSFluidOutput
+------------------
+Minimum:  43.00
+Median:   233.00
+Mean:     201.89
+Maximum:  292.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.50
+Median:   0.70
+Mean:     0.75
+Maximum:  1.48
+
+Other Information
+-----------------
+Sex, weight:  F, 61.0 kg
+TOptimal:     24.0
+DurationHours: 42.7
+Flow records: 257
+CXR events:   3
+
+Patient 078
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     1.99
+Maximum:  103.77
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   77.50
+Mean:     64.41
+Maximum:  106.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.04
+Median:   1.30
+Mean:     1.32
+Maximum:  2.07
+
+Other Information
+-----------------
+Sex, weight:  F, 69.5 kg
+TOptimal:     24.0
+DurationHours: 19.2
+Flow records: 116
+CXR events:   1
+
+Patient 079
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.09
+Mean:     0.44
+Maximum:  9.36
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   153.00
+Mean:     139.29
+Maximum:  181.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.17
+Median:   0.54
+Mean:     0.56
+Maximum:  0.92
+
+Other Information
+-----------------
+Sex, weight:  F, 95.1 kg
+TOptimal:     24.0
+DurationHours: 19.7
+Flow records: 119
+CXR events:   2
+
+Patient 080
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.75
+Mean:     4.62
+Maximum:  56.84
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   55.00
+Mean:     58.11
+Maximum:  140.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.55
+Median:   0.90
+Mean:     0.92
+Maximum:  1.44
+
+Other Information
+-----------------
+Sex, weight:  F, 72.8 kg
+TOptimal:     56.899
+DurationHours: 47.3
+Flow records: 284
+CXR events:   3
+
+Patient 081
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.21
+Mean:     6.14
+Maximum:  78.06
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   87.00
+Mean:     89.53
+Maximum:  157.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.80
+Median:   1.47
+Mean:     1.53
+Maximum:  2.43
+
+Other Information
+-----------------
+Sex, weight:  F, 65.9 kg
+TOptimal:     24.0
+DurationHours: 45.7
+Flow records: 273
+CXR events:   3
+
+Patient 082
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.72
+Median:   6.27
+Mean:     9.40
+Maximum:  95.91
+
+LOWESSFluidOutput
+------------------
+Minimum:  133.00
+Median:   211.00
+Mean:     203.72
+Maximum:  270.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.36
+Median:   0.83
+Mean:     0.95
+Maximum:  1.99
+
+Other Information
+-----------------
+Sex, weight:  M, 82.2 kg
+TOptimal:     40.333
+DurationHours: 41.2
+Flow records: 246
+CXR events:   3
+
+Patient 083
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.01
+Median:   5.46
+Mean:     55.48
+Maximum:  964.13
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   15.50
+Mean:     28.04
+Maximum:  81.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.95
+Median:   1.12
+Mean:     1.15
+Maximum:  1.54
+
+Other Information
+-----------------
+Sex, weight:  F, 58.4 kg
+TOptimal:     24.0
+DurationHours: 24.5
+Flow records: 148
+CXR events:   4
+
+Patient 084
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.94
+Mean:     12.82
+Maximum:  315.90
+
+LOWESSFluidOutput
+------------------
+Minimum:  73.00
+Median:   170.00
+Mean:     142.85
+Maximum:  190.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.80
+Median:   1.12
+Mean:     1.14
+Maximum:  1.85
+
+Other Information
+-----------------
+Sex, weight:  M, 106.8 kg
+TOptimal:     24.0
+DurationHours: 45.5
+Flow records: 274
+CXR events:   3
+
+Patient 085
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.53
+Maximum:  32.32
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   284.00
+Mean:     318.07
+Maximum:  967.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.74
+Median:   1.04
+Mean:     1.06
+Maximum:  1.74
+
+Other Information
+-----------------
+Sex, weight:  F, 73.4 kg
+TOptimal:     24.0
+DurationHours: 68.5
+Flow records: 410
+CXR events:   4
+
+Patient 086
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.62
+Median:   13.61
+Mean:     21.26
+Maximum:  161.60
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   56.00
+Mean:     74.95
+Maximum:  132.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.13
+Median:   1.28
+Mean:     1.84
+Maximum:  4.53
+
+Other Information
+-----------------
+Sex, weight:  M, 58.9 kg
+TOptimal:     64.0
+DurationHours: 86.7
+Flow records: 520
+CXR events:   5
+
+Patient 087
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.43
+Mean:     20.82
+Maximum:  195.94
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   76.00
+Mean:     74.96
+Maximum:  92.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.82
+Median:   1.04
+Mean:     1.06
+Maximum:  1.61
+
+Other Information
+-----------------
+Sex, weight:  M, 76.6 kg
+TOptimal:     23.0
+DurationHours: 21.3
+Flow records: 128
+CXR events:   5
+
+Patient 088
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   13.22
+Mean:     26.38
+Maximum:  160.45
+
+LOWESSFluidOutput
+------------------
+Minimum:  33.00
+Median:   91.00
+Mean:     97.32
+Maximum:  201.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.90
+Median:   1.41
+Mean:     1.43
+Maximum:  2.27
+
+Other Information
+-----------------
+Sex, weight:  F, 86.6 kg
+TOptimal:     24.0
+DurationHours: 45.7
+Flow records: 275
+CXR events:   7
+
+Patient 089
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   11.70
+Mean:     33.63
+Maximum:  373.54
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   79.00
+Mean:     77.76
+Maximum:  155.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.56
+Median:   1.13
+Mean:     1.19
+Maximum:  2.66
+
+Other Information
+-----------------
+Sex, weight:  M, 76.8 kg
+TOptimal:     63.167
+DurationHours: 75.2
+Flow records: 450
+CXR events:   6
+
+Patient 090
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.32
+Maximum:  4.78
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.00
+Maximum:  0.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.00
+Median:   1.32
+Mean:     1.38
+Maximum:  1.90
+
+Other Information
+-----------------
+Sex, weight:  F, 70.2 kg
+TOptimal:     24.0
+DurationHours: 22.5
+Flow records: 135
+CXR events:   3
+
+Patient 091
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  1619.40
+Median:   3363.32
+Mean:     3388.83
+Maximum:  5217.57
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   0.00
+Mean:     7.73
+Maximum:  59.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.48
+Median:   0.69
+Mean:     0.71
+Maximum:  1.25
+
+Other Information
+-----------------
+Sex, weight:  F, 72.6 kg
+TOptimal:     24.0
+DurationHours: 20.7
+Flow records: 124
+CXR events:   2
+
+Patient 092
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   3.02
+Mean:     5.65
+Maximum:  52.55
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   62.00
+Mean:     106.54
+Maximum:  597.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  -0.25
+Median:   0.53
+Mean:     1.07
+Maximum:  4.76
+
+Other Information
+-----------------
+Sex, weight:  M, 82.1 kg
+TOptimal:     24.0
+DurationHours: 47.0
+Flow records: 282
+CXR events:   3
+
+Patient 093
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.73
+Mean:     0.91
+Maximum:  4.11
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   9.00
+Mean:     13.07
+Maximum:  26.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  1.33
+Median:   1.90
+Mean:     1.93
+Maximum:  2.91
+
+Other Information
+-----------------
+Sex, weight:  F, 88.1 kg
+TOptimal:     24.0
+DurationHours: 18.3
+Flow records: 111
+CXR events:   2
+
+Patient 094
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.19
+Maximum:  3.60
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   187.00
+Mean:     170.43
+Maximum:  313.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.57
+Median:   0.86
+Mean:     0.88
+Maximum:  1.47
+
+Other Information
+-----------------
+Sex, weight:  M, 103.0 kg
+TOptimal:     24.0
+DurationHours: 56.3
+Flow records: 338
+CXR events:   6
+
+Patient 095
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.20
+Maximum:  1.49
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   6.00
+Mean:     7.13
+Maximum:  22.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.87
+Median:   0.98
+Mean:     1.00
+Maximum:  1.22
+
+Other Information
+-----------------
+Sex, weight:  M, 76.5 kg
+TOptimal:     23.0
+DurationHours: 18.0
+Flow records: 109
+CXR events:   2
+
+Patient 096
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.60
+Mean:     11.97
+Maximum:  200.07
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   38.00
+Mean:     59.23
+Maximum:  186.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.97
+Median:   1.17
+Mean:     1.24
+Maximum:  2.31
+
+Other Information
+-----------------
+Sex, weight:  M, 88.0 kg
+TOptimal:     24.0
+DurationHours: 21.8
+Flow records: 130
+CXR events:   4
+
+Patient 097
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.60
+Mean:     23.96
+Maximum:  2921.52
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   176.00
+Mean:     184.11
+Maximum:  481.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.51
+Median:   0.74
+Mean:     0.77
+Maximum:  1.25
+
+Other Information
+-----------------
+Sex, weight:  M, 81.5 kg
+TOptimal:     24.0
+DurationHours: 44.0
+Flow records: 265
+CXR events:   3
+
+Patient 098
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   1.04
+Mean:     4.78
+Maximum:  73.38
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   119.00
+Mean:     102.24
+Maximum:  233.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.83
+Median:   1.43
+Mean:     1.44
+Maximum:  2.16
+
+Other Information
+-----------------
+Sex, weight:  F, 69.0 kg
+TOptimal:     38.833
+DurationHours: 46.5
+Flow records: 278
+CXR events:   3
+
+Patient 099
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   0.00
+Mean:     0.72
+Maximum:  13.73
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   1001.00
+Mean:     789.39
+Maximum:  1301.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.75
+Median:   1.07
+Mean:     1.75
+Maximum:  4.53
+
+Other Information
+-----------------
+Sex, weight:  F, 88.4 kg
+TOptimal:     24.0
+DurationHours: 67.8
+Flow records: 406
+CXR events:   4
+
+Patient 100
+============================================================
+
+AirLeakFlow
+------------
+Minimum:  0.00
+Median:   15.86
+Mean:     16.93
+Maximum:  293.90
+
+LOWESSFluidOutput
+------------------
+Minimum:  0.00
+Median:   217.00
+Mean:     256.38
+Maximum:  594.00
+
+MeasuredPleuralPressure
+----------------------
+Minimum:  0.83
+Median:   1.16
+Mean:     1.20
+Maximum:  1.69
+
+Other Information
+-----------------
+Sex, weight:  F, 56.7 kg
+TOptimal:     24.0
+DurationHours: 46.8
+Flow records: 280
+CXR events:   4
